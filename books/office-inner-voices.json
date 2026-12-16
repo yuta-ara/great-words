@@ -4,13 +4,14 @@
   "title": "本当はみんなが職場で考えていること",
   "subtitle": "会社員の心の字幕（架空の職場風刺）",
   "author": "荒木書店",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "editorial_draft",
   "category": "仕事・ビジネス",
   "editorial": {
     "stage": "本文第1稿",
     "target_items": 60,
-    "fictional_examples": true
+    "fictional_examples": true,
+    "publication": "web_preview"
   },
   "chapters": [
     {
@@ -147,5 +148,11 @@
       "inner_voice": "「会社に人生を捧げるためではなく、人生を送るために会社に来ています」",
       "explanation": "仕事は人生を支える手段でもある。仕事の質を高めることと、仕事だけで生活を埋めることは違う。"
     }
-  ]
+  ],
+  "template": "satire",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  }
 }

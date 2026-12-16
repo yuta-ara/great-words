@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "id": "ai-users",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "editorial_draft",
   "title": "AIを使う人と使われる人",
   "subtitle": "判断を手放さない15の仕事術",
@@ -20,7 +20,8 @@
     "target_items": 60,
     "stage": "第1稿・本文15項目",
     "fictional_examples": true,
-    "source_checked": "2026-12-16"
+    "source_checked": "2026-12-16",
+    "publication": "web_preview"
   },
   "chapters": [
     {
@@ -197,5 +198,9 @@
       "title": "IPA セキュリティ担当者のための生成AIセキュリティ",
       "url": "https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2026/ai-security.html"
     }
-  ]
+  ],
+  "template_labels": {
+    "bad": "AIに使われる人",
+    "good": "AIを使う人"
+  }
 }

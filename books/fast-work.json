@@ -4,13 +4,14 @@
   "title": "仕事が早い人のコツ",
   "subtitle": "速く働くのではない。仕事を早く終わらせる。",
   "author": "荒木書店",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "editorial_draft",
   "category": "仕事・ビジネス",
   "editorial": {
     "stage": "本文第1稿",
     "target_items": 60,
-    "fictional_examples": true
+    "fictional_examples": true,
+    "publication": "web_preview"
   },
   "chapters": [
     {
@@ -147,5 +148,11 @@
       "explanation": "件数、総所要時間、品質、手戻りをセットで測る。速さだけを競わせると、確認不足や難しい案件の回避を誘発することがある。",
       "conclusion": "速い仕事とは、二度やらなくて済む仕事だ。"
     }
-  ]
+  ],
+  "template": "practical",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  }
 }

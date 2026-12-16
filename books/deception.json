@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "id": "deception",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "editorial_draft",
   "title": "騙す人と騙される人",
   "subtitle": "信頼を壊さず、うまい話を疑う",
@@ -20,7 +20,8 @@
     "target_items": 60,
     "stage": "第1稿・本文15項目",
     "fictional_examples": true,
-    "source_checked": "2026-12-16"
+    "source_checked": "2026-12-16",
+    "publication": "web_preview"
   },
   "chapters": [
     {
@@ -197,5 +198,9 @@
       "title": "政府広報オンライン 特殊詐欺",
       "url": "https://www.gov-online.go.jp/article/202610/entry-11721.html"
     }
-  ]
+  ],
+  "template_labels": {
+    "bad": "見落としやすい危険",
+    "good": "自分を守る行動"
+  }
 }

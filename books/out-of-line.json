@@ -4,7 +4,7 @@
   "title": "こんな発言はアウト 最新版",
   "subtitle": "2026年12月版・職場の言葉を見直す",
   "author": "荒木書店",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "editorial_draft",
   "category": "仕事・ビジネス",
   "editorial": {
@@ -12,7 +12,8 @@
     "target_items": 60,
     "fictional_examples": true,
     "law_as_of": "2026-12-16",
-    "notice": "個別の法的評価は状況による。発言例は架空。研修用の目安であって一律の違法判定ではない。出版前に法務レビューを行う。"
+    "notice": "個別の法的評価は状況による。発言例は架空。研修用の目安であって一律の違法判定ではない。出版前に法務レビューを行う。",
+    "publication": "web_preview"
   },
   "chapters": [
     {
@@ -221,5 +222,11 @@
       "title": "あかるい職場応援団 妊娠・出産、育児・介護休業等に関するハラスメントとは",
       "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/maternity-hara/"
     }
-  ]
+  ],
+  "template": "speech",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  }
 }

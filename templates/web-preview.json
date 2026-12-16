@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "templates": {
+    "tier": {
+      "name": "三段階比較",
+      "left": [
+        [
+          "question",
+          "問い"
+        ],
+        [
+          "third",
+          "三流"
+        ],
+        [
+          "second",
+          "二流"
+        ]
+      ],
+      "right": [
+        [
+          "first",
+          "一流"
+        ],
+        [
+          "explanation",
+          "解説"
+        ]
+      ]
+    },
+    "qa": {
+      "name": "問答・事例解説",
+      "left": [
+        [
+          "question",
+          "問い・事例"
+        ]
+      ],
+      "right": [
+        [
+          "answer",
+          "答え"
+        ],
+        [
+          "explanation",
+          "解説"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
+    },
+    "contrast": {
+      "name": "二者比較",
+      "left": [
+        [
+          "bad",
+          "陥りやすい行動"
+        ],
+        [
+          "good",
+          "見直した行動"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "理由"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
+    },
+    "practical": {
+      "name": "実践コラム",
+      "left": [
+        [
+          "scene",
+          "場面"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "仕事術"
+        ],
+        [
+          "conclusion",
+          "要点"
+        ]
+      ]
+    },
+    "satire": {
+      "name": "本音と建前・風刺",
+      "left": [
+        [
+          "spoken",
+          "表の発言"
+        ],
+        [
+          "inner_voice",
+          "心の字幕"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "職場の考察"
+        ]
+      ]
+    },
+    "speech": {
+      "name": "発言の見直し",
+      "left": [
+        [
+          "risky_statement",
+          "注意が必要な発言"
+        ],
+        [
+          "alternative",
+          "言い換え例"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "判断のポイント"
+        ]
+      ]
+    }
+  },
+  "books": {
+    "dx-three-levels": "tier",
+    "political-answers": "qa",
+    "deception": "contrast",
+    "ai-users": "contrast",
+    "fast-work": "practical",
+    "office-inner-voices": "satire",
+    "power-harassment": "qa",
+    "out-of-line": "speech"
+  }
+}
