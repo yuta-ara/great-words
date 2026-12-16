@@ -1,0 +1,16 @@
+# Branch-source Pages: only the public shelf, not publishing source or review records.
+exclude:
+  - books/
+  - editorial/
+  - scripts/
+  - schemas/
+  - tests/
+  - templates/
+  - requirements-press.txt
+  - AGENTS.md
+  - README.md
+  - "*_GUIDE.md"
+  - "*_PROGRESS.md"
+  - IMPLEMENTATION_SPEC.md
+  - JSON_ARCHITECTURE.md
+  - TEMPLATE_USAGE.md

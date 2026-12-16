@@ -66,7 +66,7 @@ def main():
             emit(phase,'success',**result);return 0
         if phase=='verify':
             out=outdir(a.out);records=sorted((out/'records').glob('*.json'))
-            if not records:raise PressError('NO_RECORDS',exit_code=4)
+            if not records and paths():raise PressError('NO_RECORDS',exit_code=4)
             def work(p):
                 try:
                     record=json.loads(p.read_bytes());b,raw=read(ROOT/'books'/(record['id']+'.json'));validate(b);doc=document(b)

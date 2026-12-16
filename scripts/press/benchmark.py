@@ -17,10 +17,13 @@ def summary(groups):
     category_ok=all(sum(x.values())>=10 and (x['W']-x['L'])/sum(x.values())>=-.1 for x in categories.values())
     return {**counts,'groups':n,'net':net,'win_rate':w/(w+l) if w+l else None,'wilson_lower':lower,'primary_threshold':bool(n>=40 and w+l>=30 and net>=.1 and lower>.5 and len(categories)>=4 and category_ok)}
 def dataset_check(*sets):
-    used=set();n=0
+    used=set();ids=set();n=0
     for dataset in sets:
         for pair in dataset['pairs']:
             if set(('id','bad','problem','better','reason','rules'))-pair.keys():raise PressError('PAIR_FIELDS')
+            if any(not isinstance(pair[k],str) or not pair[k].strip() for k in ('id','bad','problem','better','reason')) or not isinstance(pair['rules'],list) or not pair['rules'] or any(not isinstance(x,str) or not x.strip() for x in pair['rules']):raise PressError('PAIR_FORMAT')
+            if pair['id'] in ids:raise PressError('PAIR_ID_DUPLICATE')
+            ids.add(pair['id'])
             if pair['bad']==pair['better']:raise PressError('PAIR_IDENTICAL')
             hashes={sha(normalized(pair[key]).encode()) for key in ('bad','better')}
             if hashes&used:raise PressError('PAIR_DUPLICATE')

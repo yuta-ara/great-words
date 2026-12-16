@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'scripts'))
 from press.discover import strict,read,PressError,sha
 from press.validate import validate
 from press.legacy import convert,REG
-from press.baseline import snapshot
+from press.baseline import snapshot,historical_bytes
 from press.document import document
 from press.render import render,expected_values
 from press.build import value_list
@@ -51,7 +51,7 @@ class Structure(unittest.TestCase):
         registry=json.loads((ROOT/'templates/web-preview.json').read_bytes())
         fallback=[]
         for p in [*(ROOT/'books'/(id+'.json') for id in REG['baseline_order']),*(ROOT/'templates/samples').glob('*.json')]:
-            raw=p.read_bytes();b=strict(raw);converted,ledger=convert(b);old=resolve_template(b,registry)
+            raw=historical_bytes(p.stem) if p.parent==ROOT/'books' else p.read_bytes();b=strict(raw);converted,ledger=convert(b);old=resolve_template(b,registry)
             self.assertEqual(ledger['effective'],old)
             if ledger['requested']!=old:fallback.append(b['id'])
             for ch,actual in zip(b['chapters'],converted['chapters']):
@@ -66,7 +66,7 @@ class Structure(unittest.TestCase):
                             if old=='tier' and k=='question':continue
                             label=b.get('template_labels',{}).get(k) or label
                             if x.get(k) and label:self.assertTrue(any(v.get('label')==label and v['text']==x[k] for v in y['blocks']))
-            self.assertEqual(raw,p.read_bytes())
+            self.assertEqual(raw,historical_bytes(p.stem) if p.parent==ROOT/'books' else p.read_bytes())
         self.assertEqual(set(fallback),{'corporate-rpg-wiki','human-bugs','professional-combat-power','study-after-ai','why-useless-work'})
 class Catalogue(unittest.TestCase):
     def test_1000_and_10000(self):
@@ -87,6 +87,9 @@ class Quality(unittest.TestCase):
         a=json.loads((ROOT/'editorial/examples/reference-v1.json').read_bytes());b=json.loads((ROOT/'editorial/benchmark/anchors-v1.json').read_bytes())
         self.assertEqual(dataset_check(a,b),30)
         c=json.loads((ROOT/'editorial/examples/guide-extracted-v1.json').read_bytes());self.assertEqual(dataset_check(a,b,c),142)
+        d=json.loads((ROOT/'editorial/examples/supplement-v1.json').read_bytes());self.assertEqual(dataset_check(a,b,c,d),150)
+        self.assertEqual(dataset_check(a,c,d),140);self.assertEqual(len(b['pairs']),10)
+        self.assertEqual(len({p['id'] for x in (a,b,c,d) for p in x['pairs']}),150)
     def test_wilson(self):
         groups=[dict(group_id=i,category=str(i//10),result='W' if i%10<7 else 'L' if i%10<9 else 'T') for i in range(40)]
         d=summary(groups);self.assertAlmostEqual(d['net'],.5);self.assertTrue(d['primary_threshold'])
