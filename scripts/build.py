@@ -2,11 +2,13 @@ from pathlib import Path
 import zipfile
 from xml.etree import ElementTree as ET
 import json
+from generate import generate
 from weasyprint import HTML
 from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'output'
 OUT.mkdir(exist_ok=True)
+generate()
 book=json.loads((ROOT/'books/dx-three-levels.json').read_text(encoding='utf-8'))
 assert len(book['items'])==100 and len({i['id'] for i in book['items']})==100
 epub=OUT/'dx-three-levels.epub'
