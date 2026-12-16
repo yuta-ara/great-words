@@ -1,0 +1,38 @@
+{
+  "schema_version": 3,
+  "id": "sample-compare",
+  "version": "1.0.0",
+  "title": "駅までの五分",
+  "author": "荒木書店",
+  "category": "随筆",
+  "language": "ja",
+  "template": "compare",
+  "cover": {
+    "palette": "ink"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "昼の風景",
+      "items": [
+        {
+          "id": "u1",
+          "title": "同じ時計",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "乗る人は、発車まで五分もあると言う。",
+              "label": "乗客"
+            },
+            {
+              "type": "p",
+              "text": "送る人は、別れまで五分しかないと言う。",
+              "label": "見送り"
+            }
+          ],
+          "split": 1
+        }
+      ]
+    }
+  ]
+}
