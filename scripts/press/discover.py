@@ -35,8 +35,7 @@ def read(path):
     if type(sv) is not int or sv not in (1,2,3): raise PressError('UNKNOWN_VERSION','/schema_version')
     if sv==1 and not book.get('id'): book['id']=path.stem
     if sv!=3 and path.parent.resolve()==(ROOT/'books').resolve():
-        from .legacy import REG
-        if book.get('id') not in REG['baseline_order']:raise PressError('NEW_LEGACY_FORBIDDEN','/schema_version')
+        raise PressError('NEW_LEGACY_FORBIDDEN','/schema_version')
     if book.get('id')!=path.stem or not ID.fullmatch(path.stem): raise PressError('ID_FILENAME','/id')
     return book,raw
 def paths(root=ROOT):

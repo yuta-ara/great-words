@@ -1,6 +1,6 @@
 # 荒木書店 制作担当の共通指示
 
-v1.0 ｜ 確定・GPT-6.2 実装着手可 ｜ 2026-12-17 ｜ 荒木書店 制作設計
+v1.1 ｜ 確定・GPT-6.2 実装着手可 ｜ 2026-12-17 ｜ 荒木書店 制作設計
 
 「AGENTS.mdに従って、〇〇という本を作って」と依頼されたら、〇〇を指定書名として固定し、そのまま制作に入る。以下は書籍制作とシステム実装の担当範囲を分ける。設計書が存在するだけで機能が使えると決めつけない。
 
@@ -15,7 +15,7 @@ v1.0 ｜ 確定・GPT-6.2 実装着手可 ｜ 2026-12-17 ｜ 荒木書店 制作
 1. DESIGN_PROGRESS.md で確定版と担当範囲を確認。最新mainと作業ブランチ、対象ファイルの変更、同じ企画の進捗を読む。
 2. BRAND_GUIDE.md、EDITORIAL_GUIDE.md を通読。文体、禁止、事実、採否は執筆ガイドを守る。TITLE_GUIDE.md、STRUCTURE_GUIDE.md で目次と本の大きさを決める。
 3. JSON_ARCHITECTURE.md、DESIGN_GUIDE.md、COVER_GUIDE.md で表現できる読書順と表紙を選ぶ。旧TEMPLATE_USAGE.md は互換確認だけに使う。
-4. QUALITY_GUIDE.md、REVISION_GUIDE.md で全篇と一冊の審査・改稿を行う。練習には editorial/examples/reference-v1.json のみ。審査担当は BENCHMARK_GUIDE.md と公開校正例を使える。執筆担当に評価用の答えを渡さない。
+4. QUALITY_GUIDE.md、REVISION_GUIDE.md で全篇と一冊の審査・改稿を行う。練習には editorial/examples/ 内の reference-v1.json、guide-extracted-v1.json、supplement-v1.json の140組のみ。公開校正10組とは分離し、計150組を厳選して維持する。審査担当は BENCHMARK_GUIDE.md と公開校正例を使える。執筆担当に評価用の答えを渡さない。
 5. IMPLEMENTATION_SPEC.md で入出力、検証、公開条件を確認する。システム実装担当はP0から依存順に進む。実装着手後の仕様変更には DESIGN_PROGRESS.md に理由、変更版、影響先、移行と再試験を記録する。
 
 ## 本を一冊作るとき

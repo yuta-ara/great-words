@@ -1,10 +1,10 @@
-# 出版レビュー室
+# 荒木書店
 
-- `books/dx-three-levels.json`: 原稿マスター（100テーマ）
-- `epub/`: EPUB 3の本文・目次・スタイル
-- `reader.html`: EPUB内部のXHTMLを直接読む校正画面
-- `print.html`: A5固定組版の紙書籍プレビュー
-- `output/dx-three-levels.epub`: ダウンロード用のリフロー型EPUB（レビュー版）
-- `scripts/build.py`: EPUB再パッケージとPDF生成（pip install weasyprint pypdf、Noto CJKフォントが必要）
+[本棚](https://yuta-ara.github.io/great-words/)
 
-現版ではJSON変更時にXHTML・print.htmlも更新する必要があります。著者名・出版用表紙・奥付は未確定。Kindle Previewerと実機で要検証。公開原稿はKDP Select登録前に取り下げること。
+- 新刊の入稿は `books/{id}.json`（schema_version 3）一種類。紙面は flow / compare / turn。
+- `scripts/publish.py validate --all` → `build --all --out /tmp/araki-out --epubcheck` → `verify --out /tmp/araki-out`。HTML・EPUB・A5 PDFを共通描画で生成。
+- `preview --out /tmp/araki-out --site /tmp/araki-site` は非公開試読専用。公開許可ではない。
+- 旧26冊は所有者の明示指示により取り下げ。旧版はGit履歴で復旧可能。旧31見本は互換テストのため保護。
+- 公開棚の初期版は空。新刊の公開には署名済みの独立審査・公開許可と承認済みの配信先が必要。 `ARAKI_PRIVATE_ROOT`、`ARAKI_RELEASE_ROOT`、`ARAKI_APPROVAL_PUBLIC_KEY` を実行環境で設定し、`release --out /tmp/araki-out --expected empty`（以後は現行release ID）で切替。未設定時は公開を停止する。
+- 設計・制作規則は AGENTS.md、検証と再開手順は IMPLEMENTATION_PROGRESS.md。

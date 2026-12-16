@@ -34,10 +34,11 @@ async function more(){
     if(search){const take=search.splice(0,100);append(await Promise.all(take.map(r=>detail(r.id))))}
     else if(shard<manifest.shards.length){const x=manifest.shards[shard++];const a=await read(x.path,x.sha256);if(a.length!==x.count||a.length>100)throw Error('書棚件数の不一致');append(a)}
     $('#more').hidden=search?search.length===0:shard>=manifest.shards.length;
-    $('#status').textContent=search?rows.length+'冊を表示':manifest.total+'冊';
+    $('#status').textContent=search?rows.length+'冊を表示':manifest.total?manifest.total+'冊':'現在公開中の書籍はありません。';
   }finally{loading=false;$('#more').disabled=false}
 }
 async function detail(id){
+  if(!manifest.total)throw Error('書籍が見つかりません');
   if(!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id))throw Error('書籍が見つかりません');
   const h=(await digest(new TextEncoder().encode(id))).slice(0,2);
   const d=await read('releases/'+current.release+'/detail/'+h+'.json');

@@ -1,4 +1,4 @@
-name: Press v3 validation (shadow)
+name: Press v3 validation
 on:
   pull_request:
     paths:
@@ -9,6 +9,11 @@ on:
       - 'web/**'
       - 'tests/**'
       - 'editorial/examples/**'
+      - 'editorial/benchmark/**'
+      - 'index.html'
+      - 'current.json'
+      - 'releases/**'
+      - '_config.yml'
       - 'requirements-press.txt'
       - '.github/workflows/press.yml'
   push:
@@ -21,6 +26,11 @@ on:
       - 'web/**'
       - 'tests/**'
       - 'editorial/examples/**'
+      - 'editorial/benchmark/**'
+      - 'index.html'
+      - 'current.json'
+      - 'releases/**'
+      - '_config.yml'
       - 'requirements-press.txt'
       - '.github/workflows/press.yml'
   workflow_dispatch:
@@ -35,6 +45,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -57,15 +69,15 @@ jobs:
         run: |
           python scripts/publish.py build --all --out "$RUNNER_TEMP/press-out" --epubcheck
           python scripts/publish.py verify --out "$RUNNER_TEMP/press-out"
-      - name: Browser smoke (local preview only)
+      - name: Browser smoke (local preview and empty public shelf)
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
           PYTHONPATH=scripts python -c 'from press.preview import preview;from pathlib import Path;import os; p=Path(os.environ["RUNNER_TEMP"]);preview(p/"press-out",p/"press-site")'
           python tests/press/browser_smoke.py "$RUNNER_TEMP/press-site"
+          python tests/press/browser_smoke.py --fixtures
+          python tests/press/browser_smoke.py . --public-empty
       - name: Remove temporary output
         if: always()
         run: rm -rf "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
-# No artifact upload, no repository write, no public deployment in this shadow workflow.
-# Production activation needs the approved private trust/storage configuration and
-# legacy-preview cutover; the existing workflows are intentionally untouched.
+# No saved Actions artifacts or unreviewed publication.
