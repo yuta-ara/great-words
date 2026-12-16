@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-divergence",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "格差の要因の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "divergence",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "同じ一時間を考える"
+    },
+    {
+      "id": 2,
+      "title": "同じ失敗を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "同じ一時間",
+      "path_a": "同じ作業を繰り返す。",
+      "path_b": "繰り返す作業の手順を見直す。",
+      "explanation": "毎回十分短縮できる仕事なら、六回で一時間が戻る。一度の改善が次の仕事にも効く。",
+      "conclusion": "一時間を使うか、一時間が戻る仕組みを作るか。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "同じ失敗",
+      "path_a": "結果だけを忘れる。",
+      "path_b": "原因と次に変える手順を残す。",
+      "explanation": "同じ失敗に出会ったとき、前回の記録があれば最初から考え直さずに済む。",
+      "conclusion": "失敗の回数より、持ち帰った情報で差がつく。"
+    }
+  ]
+}

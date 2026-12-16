@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-philosophy",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "人生論の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "philosophy",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "肩書の外側を考える"
+    },
+    {
+      "id": 2,
+      "title": "休日の目的を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "肩書の外側",
+      "summary": "名刺に書かれた役職は、本人のすべてではない。",
+      "explanation": "異動で役職が変わっても、問題を整理する力や技術は残る。会社から借りている権限と、自分が身につけた力は違う。",
+      "conclusion": "名刺を置いたときに残るものが、自分の財産だ。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "休日の目的",
+      "summary": "休日は月曜日の準備のためだけにあるのではない。",
+      "explanation": "散歩をして、好きなものを食べる。仕事の役に立たなくても、その時間を楽しんだ人には十分な価値がある。",
+      "conclusion": "日曜日まで月曜日の下請けにしなくていい。"
+    }
+  ]
+}

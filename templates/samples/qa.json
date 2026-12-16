@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-qa",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "問答・事例解説の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "qa",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "値引きの相談を考える"
+    },
+    {
+      "id": 2,
+      "title": "納期の相談を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "値引きの相談",
+      "question": "家具の値段を下げてもらえなかった。交渉は終わりか。",
+      "answer": "配送費や組み立て費を含めて相談する。",
+      "explanation": "店が変えられる条件は値札だけではない。総額と必要なサービスを見れば、価格だけの綱引きから抜け出せる。",
+      "conclusion": "欲しいのは値引きの実績ではなく、家具だ。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "納期の相談",
+      "question": "金曜日までに全部必要だと言われた。何を尋ねるか。",
+      "answer": "金曜日に何をする予定なのかを聞く。",
+      "explanation": "打ち合わせで使うのが画面だけなら、先に画面を用意する案がある。必要なものが分かれば、仕事の順番を変えられる。",
+      "conclusion": "期限を聞いたら、その日の予定も聞く。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-reality",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "現実の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "reality",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "会議の時間を考える"
+    },
+    {
+      "id": 2,
+      "title": "忙しい部署を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "会議の時間",
+      "belief": "長い会議ほど慎重に判断している。",
+      "reality": "終了条件がないだけで長引く会議もある。",
+      "explanation": "判断に必要な材料がそろっているかを見なければ、時間だけでは会議の価値は分からない。",
+      "conclusion": "時計は議論の質を測れない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "忙しい部署",
+      "belief": "忙しい部署は成果が多い。",
+      "reality": "やり直しが多い部署も忙しくなる。",
+      "explanation": "同じ書類を三回作り直せば、作業量は増える。完成した書類は一枚だ。",
+      "conclusion": "忙しさの中身を数える。"
+    }
+  ]
+}

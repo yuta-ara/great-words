@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-psychology",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "心理・行動分析の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "psychology",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "明日に回す理由を考える"
+    },
+    {
+      "id": 2,
+      "title": "報告が遅れる職場を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "明日に回す理由",
+      "summary": "難しい企画書を前にすると、急に机の汚れが気になり始める。",
+      "explanation": "企画書を書くには、最初に何を考えるかを決める必要がある。机の掃除は終わりが分かりやすい。目の前の不快さから離れるために、簡単な仕事を選ぶ場面だ。",
+      "conclusion": "机はきれいになった。企画書は白いままだ。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "報告が遅れる職場",
+      "summary": "悪い知らせを持ってきた人を毎回叱る。",
+      "explanation": "報告すること自体が損になる職場では、問題を早く伝える理由が減る。問題の発生と、早く知らせた行動を分けて扱う。",
+      "conclusion": "悪い知らせを罰しても、悪い出来事は減らない。"
+    }
+  ]
+}

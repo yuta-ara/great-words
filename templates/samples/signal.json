@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-signal",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "兆候の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "signal",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "質問が具体的になるを考える"
+    },
+    {
+      "id": 2,
+      "title": "同じ失敗を記録するを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "質問が具体的になる",
+      "signal": "確認したい点を一つに絞って尋ねる。",
+      "scene": "資料を読んだ後、数字の出所だけを質問する。",
+      "explanation": "何が分かっていて何が分からないかを分けられると、相手も短時間で答えられる。",
+      "conclusion": "質問の質は、理解の輪郭を映す。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "同じ失敗を記録する",
+      "signal": "失敗の原因と次の確認方法を残す。",
+      "scene": "集計ミスの後、同じ種類の入力をチェックする式を追加する。",
+      "explanation": "謝罪だけでは次の入力ミスは止まらない。仕組みを変えると、失敗の経験が次の仕事に残る。",
+      "conclusion": "反省文より、再発を止める一行。"
+    }
+  ]
+}

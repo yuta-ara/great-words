@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-tier",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "三段階比較の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "tier",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "相談の仕方を考える"
+    },
+    {
+      "id": 2,
+      "title": "会議の終わりを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "相談の仕方",
+      "question": "判断に迷った仕事を上司に相談するとき、何を持っていくか。",
+      "third": "困っています、とだけ伝える。",
+      "second": "状況と選択肢を説明する。",
+      "first": "自分の案と、その案を選んだ理由を示す。",
+      "explanation": "相談は判断の丸投げではない。案を持っていけば、上司は案の弱点を直すところから始められる。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "会議の終わり",
+      "question": "会議が終わる直前に何を確認するか。",
+      "third": "次の会議の日程を決める。",
+      "second": "議事録を書く人を決める。",
+      "first": "決まったこと、担当者、期限を読み上げる。",
+      "explanation": "議事録を作る前に、記録するだけの結論を作る。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-counterfactual",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "思考実験の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "counterfactual",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "会議が半分ならを考える"
+    },
+    {
+      "id": 2,
+      "title": "役職名が消えたらを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "会議が半分なら",
+      "premise": "社内会議を半分に減らす会社を想像する。",
+      "scene": "報告は文章で済ませ、判断が必要なときだけ集まる。",
+      "explanation": "会議の役割を報告と判断に分けると、集まる必要のない話が見えてくる。報告をなくすのではなく伝え方を変える実験だ。",
+      "conclusion": "会議をなくす前に、会議の仕事を分ける。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "役職名が消えたら",
+      "premise": "名刺に役職を書けない会社を想像する。",
+      "scene": "誰の意見か分からない状態で企画案を読む。",
+      "explanation": "提案の理由だけで比較すると、発言者の肩書が判断に与えていた影響を観察できる。最後に実行責任を決めればよい。",
+      "conclusion": "名刺を外すと、案の中身が見える。"
+    }
+  ]
+}

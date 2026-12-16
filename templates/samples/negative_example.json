@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-negative-example",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "反面教師の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "negative_example",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "仕事を渡すだけを考える"
+    },
+    {
+      "id": 2,
+      "title": "反省会で終わるを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "仕事を渡すだけ",
+      "bad": "担当者に権限を渡さず、結果だけを求める。",
+      "scene": "判断のたびに担当者が上司へ確認に行く。",
+      "explanation": "権限がない人は、自分で仕事を進められない。責任を求めるなら、判断できる範囲も決める。",
+      "alternative": "予算と判断範囲を明示してから任せる。",
+      "conclusion": "ハンドルのない車を渡しても運転はできない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "反省会で終わる",
+      "bad": "失敗した人を叱って対策完了とする。",
+      "scene": "次の担当者が同じ手順で同じ間違いをする。",
+      "explanation": "手順に原因が残っていれば、人を交代しても同じ失敗が起きる。",
+      "alternative": "間違いを検出する確認を手順に追加する。",
+      "conclusion": "反省会は仕組みの修理ではない。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-paradox",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "逆説コラムの原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "paradox",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "早い人ほど忙しくなるを考える"
+    },
+    {
+      "id": 2,
+      "title": "資料を減らすと伝わるを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "早い人ほど忙しくなる",
+      "summary": "仕事を早く終えるたびに、次の仕事が追加される。",
+      "explanation": "早く終えた人にだけ追加の作業を渡す会社では、速さが本人の負担になる。効率を上げた利益の一部を本人にも返す仕組みが必要だ。",
+      "conclusion": "早く終えたご褒美が、他人の仕事では困る。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "資料を減らすと伝わる",
+      "summary": "読む枚数を減らすと、判断に必要な情報が見える。",
+      "explanation": "結論を一枚にまとめ、詳しい数字は別紙に置く。情報を捨てるのではなく、読む順番を変えるのである。",
+      "conclusion": "厚さは説得力ではない。"
+    }
+  ]
+}

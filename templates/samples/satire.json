@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-satire",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "本音と建前・風刺の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "satire",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "会議削減会議を考える"
+    },
+    {
+      "id": 2,
+      "title": "資料の職人を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "会議削減会議",
+      "spoken": "会議が多いので、削減方法を話し合いましょう。",
+      "inner_voice": "まず週一回の定例会議を設けよう。",
+      "explanation": "会議を減らす目的のために会議を増やす。手段が目的を食べ始めた瞬間である。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "資料の職人",
+      "spoken": "見やすい資料になりました。",
+      "inner_voice": "色を直していたら、数字の確認を忘れた。",
+      "explanation": "資料の役割は判断を助けることだ。色がそろっていても、数字が違えば判断は狂う。"
+    }
+  ]
+}

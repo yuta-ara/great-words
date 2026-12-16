@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-speech",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "発言の見直しの原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "speech",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "仕事の確認を考える"
+    },
+    {
+      "id": 2,
+      "title": "期限の確認を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "仕事の確認",
+      "risky_statement": "何でこんなことも分からないの？",
+      "alternative": "どの手順で止まった？ 一緒に確認しよう。",
+      "explanation": "分からないことを責めても、分からない箇所は見つからない。質問の対象を人から手順へ移す。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "期限の確認",
+      "risky_statement": "気合いで今日中に終わらせろ。",
+      "alternative": "今日中に必要なのはこの二つだ。残りは明日に回そう。",
+      "explanation": "期限と作業の範囲をセットで伝える。気合いでは一日の時間は増えない。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-hidden",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "本音と建前の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "hidden",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "確認しますを考える"
+    },
+    {
+      "id": 2,
+      "title": "前向きに検討を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "確認します",
+      "spoken": "持ち帰って確認します。",
+      "inner_voice": "誰が決めるのか、まだ分かっていない。",
+      "explanation": "確認先と回答日が決まっていなければ、次の行動も決まらない。言葉の丁寧さより、仕事の行き先を見る。",
+      "conclusion": "持ち帰った荷物には宛先を付ける。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "前向きに検討",
+      "spoken": "前向きに検討します。",
+      "inner_voice": "今は予算を使う予定がない。",
+      "explanation": "賛成の言葉と予算の確保は別である。発言の後に具体的な行動が続くかで、話の進み具合を判断する。",
+      "conclusion": "前向きという方角には、まだ距離がない。"
+    }
+  ]
+}

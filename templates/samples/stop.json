@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-stop",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "やめることの原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "stop",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "すべての会議に出るを考える"
+    },
+    {
+      "id": 2,
+      "title": "何でも即返信するを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "すべての会議に出る",
+      "habit": "目的の分からない会議への参加",
+      "scene": "議題も役割も分からないまま、予定表の招待を承認する。",
+      "explanation": "会議に出れば、その時間は別の仕事に使えない。出席が必要な理由を先に確認すれば、資料を読むだけで済む会議を見分けられる。",
+      "alternative": "自分が何を判断するのか確認してから参加を決める。",
+      "conclusion": "予定表を埋めることは成果ではない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "何でも即返信する",
+      "habit": "通知が来るたびに仕事を止める",
+      "scene": "資料を読んでいる途中で、緊急ではないメールに返信する。",
+      "explanation": "作業を切り替えると、元の考えに戻る手間が生まれる。緊急連絡と通常の連絡を分ければ、まとまった時間を確保できる。",
+      "alternative": "通常のメールは時間を決めて確認する。",
+      "conclusion": "受信箱に一日の順番を決めさせない。"
+    }
+  ]
+}

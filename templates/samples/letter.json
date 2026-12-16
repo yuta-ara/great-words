@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-letter",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "手紙の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "letter",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "最初の仕事を考える"
+    },
+    {
+      "id": 2,
+      "title": "忙しい日を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "最初の仕事",
+      "recipient": "初めて会社に入る君へ",
+      "letter_opening": "仕事の名前を覚える前に、その仕事を受け取る人の名前を覚えてほしい。",
+      "explanation": "誰が何に使うのか分かれば、どこまで丁寧に作る必要があるかも見えてくる。仕事を渡す相手を知ることは、手順を学ぶ入口になる。",
+      "conclusion": "仕事は書類の向こうに人がいる。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "忙しい日",
+      "recipient": "予定がいっぱいになった君へ",
+      "letter_opening": "今日できることを全部やろうとすると、明日の仕事まで増えてしまう。",
+      "explanation": "優先順位を決め、残った仕事の期限を相談する。何もかも引き受けることと、約束を守ることは違う。",
+      "conclusion": "約束を守るために、約束の数を選ぶ。"
+    }
+  ]
+}

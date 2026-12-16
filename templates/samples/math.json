@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-math",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "数学的思考の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "math",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "待ち時間を考える"
+    },
+    {
+      "id": 2,
+      "title": "期待値を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "待ち時間",
+      "scene": "一件五分の承認に、申請から三日かかる。",
+      "formula": "平均滞留件数 = 平均処理率 × 平均滞留時間",
+      "explanation": "安定した流れでは、この関係で滞留時間を考えられる。例えば一日十件の処理に対し平均三十件が滞留するなら、平均滞留時間は三日だ。",
+      "conclusion": "五分の作業と三日の待ちは、別々に測る。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "期待値",
+      "scene": "二つの企画を利益と成功確率で比較する。",
+      "formula": "期待利益 = 成功確率 × 成功時利益 + 失敗確率 × 失敗時利益",
+      "explanation": "半分の確率で百万円、残り半分でゼロ円なら期待利益は五十万円だ。失敗時に損失が出る案では、その損失も計算に入れる。",
+      "conclusion": "当たった一回だけで判断しない。"
+    }
+  ]
+}

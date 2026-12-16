@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-habit",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "習慣の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "habit",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "翌日の入口を作るを考える"
+    },
+    {
+      "id": 2,
+      "title": "決定を記録するを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "翌日の入口を作る",
+      "habit": "帰る前に次の作業を一行書く。",
+      "scene": "途中の資料を閉じる前に、明日確認する数字を書き残す。",
+      "explanation": "翌朝に昨日の考えを思い出す時間が減る。作業が終わらなくても、次の入口は作れる。",
+      "practice": "ファイル名と次の操作をメモする。",
+      "conclusion": "明日の自分に地図を渡す。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "決定を記録する",
+      "habit": "決まったことをその日のうちに残す。",
+      "scene": "打ち合わせが終わり、担当と期限を共有する。",
+      "explanation": "口頭の約束は、人によって覚えている範囲が違う。短い記録なら翌日に確認できる。",
+      "practice": "結論、担当、期限の三つを書く。",
+      "conclusion": "記憶力の競争を仕事に持ち込まない。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-observation",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "人間観察の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "observation",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "誰も反対しない会議を考える"
+    },
+    {
+      "id": 2,
+      "title": "使われない資料を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "誰も反対しない会議",
+      "scene": "上司が案を出した瞬間、全員がうなずく。",
+      "observation": "賛成の数と、案の検討の深さは別である。",
+      "explanation": "全員が同じ理由で賛成したのかは、うなずきだけでは分からない。先に各自の懸念を書き出せば、発言しにくい疑問も拾える。",
+      "conclusion": "沈黙は議事録には便利だが、判断材料には足りない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "使われない資料",
+      "scene": "毎月送る報告書への質問が一度もない。",
+      "observation": "作成者は読者がいると思っている。",
+      "explanation": "利用者が何を判断しているかを確認すれば、必要な項目と不要な項目を区別できる。",
+      "conclusion": "読者のいない資料を増刷しない。"
+    }
+  ]
+}

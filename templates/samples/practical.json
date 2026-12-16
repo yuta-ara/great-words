@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-practical",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "実践コラムの原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "practical",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "引き継ぎを一枚にするを考える"
+    },
+    {
+      "id": 2,
+      "title": "探し物を減らすを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "引き継ぎを一枚にする",
+      "scene": "休暇前に、翌週必要な作業と連絡先を一枚にまとめる。",
+      "explanation": "後任が最初に知りたいのは、何をいつまでに終えればいいかだ。詳しい手順へのリンクはその後に置く。",
+      "conclusion": "引き継ぎは情報の倉庫ではなく、仕事の地図だ。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "探し物を減らす",
+      "scene": "毎朝、昨日の作業ファイルを探すところから仕事が始まる。",
+      "explanation": "保存場所と名前の付け方を統一する。検索に頼るより、初めから置き場所を決める方が早い。",
+      "conclusion": "探す技術より、なくさない仕組み。"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ from zipfile import ZipFile
 from xml.etree import ElementTree as ET
 from html import escape
 import argparse
+import json
 from template_catalog import load_registry, read_books, validate_book, render_catalog
 from export_books import export
 
@@ -22,6 +23,16 @@ def main():
     args = parser.parse_args()
     registry = load_registry()
     assert len(registry["templates"]) >= 31
+    samples = Path(__file__).resolve().parents[1] / "templates" / "samples"
+    assert {p.stem for p in samples.glob("*.json")} == set(registry["templates"])
+    for key, definition in registry["templates"].items():
+        sample = json.loads((samples / f"{key}.json").read_text(encoding="utf-8"))
+        assert sample["template"] == key
+        assert validate_book(sample, registry) == key
+        assert len(sample["chapters"]) == len(sample["items"]) == 2
+        for item in sample["items"]:
+            assert all(isinstance(item.get(field), str) and item[field].strip()
+                       for side in ("left", "right") for field, _ in definition[side])
     books = list(read_books(registry))
     generated = render_catalog(registry, books)
     assert generated.count('"url":"books/') == len(books)
@@ -44,6 +55,13 @@ def main():
                         ET.fromstring(z.read(file))
             if args.pdf:
                 assert outputs["pdf_pages"] >= 4
+            sample = json.loads((samples / f"{key}.json").read_text(encoding="utf-8"))
+            sample_output = export(sample, key, registry, dest, {"html","epub"})
+            sample_html = Path(sample_output["outputs"]["html"]).read_text(encoding="utf-8")
+            for item in sample["items"]:
+                for side in ("left","right"):
+                    for field, _ in definition[side]:
+                        assert escape(item[field]) in sample_html, (key, field)
         for book,key in books:
             outputs=export(book,key,registry,dest,{"html","epub"})
             assert outputs["items"] == len(book["items"])

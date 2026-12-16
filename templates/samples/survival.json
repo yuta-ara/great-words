@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-survival",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "処世術の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "survival",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "頼まれ仕事を整理するを考える"
+    },
+    {
+      "id": 2,
+      "title": "議論を元に戻すを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "頼まれ仕事を整理する",
+      "scene": "三人から同じ日に仕事を頼まれる。",
+      "problem": "全部を今日中に終える時間がない。",
+      "explanation": "仕事を抱え込む前に、依頼者に期限と優先順位を伝える。判断を任されていない部分は責任者に決めてもらう。",
+      "practice": "今ある仕事と必要時間を一枚に並べる。",
+      "conclusion": "時間の不足は、早めに共有する。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "議論を元に戻す",
+      "scene": "資料の数字を指摘したら、態度を批判された。",
+      "problem": "何の話をしていたのか分からなくなる。",
+      "explanation": "態度への意見と数字の確認を別の話として扱う。数字が正しいかどうかを先に確認する。",
+      "practice": "まずこの数字の出所を確認しましょう、と戻す。",
+      "conclusion": "話題を増やさず、議題を取り戻す。"
+    }
+  ]
+}

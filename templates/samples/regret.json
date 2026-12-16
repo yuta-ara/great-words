@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-regret",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "後悔の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "regret",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "話を聞かなかった日を考える"
+    },
+    {
+      "id": 2,
+      "title": "記録しなかった発見を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "話を聞かなかった日",
+      "regret": "身近な人との約束を仕事の後回しにした。",
+      "scene": "忙しい時期が終わったら話そうと言っているうちに、季節が変わる。",
+      "explanation": "仕事の期限は予定表に載る。家族と過ごす時間には締切が書かれていない。だから後回しになりやすい。",
+      "alternative": "先に予定を入れて、その時間を守る。",
+      "conclusion": "締切が見えないことほど、忘れやすい。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "記録しなかった発見",
+      "regret": "昔の仕事で見つけた工夫を残さなかった。",
+      "scene": "異動先で同じ問題に出会ったが、前の解き方を思い出せない。",
+      "explanation": "経験を持ち運ぶには、問題と解き方をセットで残す必要がある。",
+      "alternative": "一つの発見を一枚のメモにする。",
+      "conclusion": "経験は、思い出せて初めて道具になる。"
+    }
+  ]
+}

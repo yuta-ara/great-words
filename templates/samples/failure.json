@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-failure",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "失敗学の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "failure",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "確認漏れを考える"
+    },
+    {
+      "id": 2,
+      "title": "試作の失敗を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "確認漏れ",
+      "scene": "注文数を表に転記する。",
+      "failure": "桁を一つ間違えたまま発注した。",
+      "explanation": "転記と確認を同じ数字の見方で行うと、間違いを見落としやすい。元データとの照合を手順に入れる。",
+      "alternative": "発注前に元の合計と転記先の合計を比べる。",
+      "conclusion": "注意力だけを修理しても、手順は変わらない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "試作の失敗",
+      "scene": "利用者に見せずに画面を完成させる。",
+      "failure": "完成後に必要な操作が抜けていると分かった。",
+      "explanation": "完成まで待つほど修正範囲は大きくなる。早い段階で実際の操作を確かめれば、設計のズレを見つけられる。",
+      "alternative": "最初の試作で一連の操作を試す。",
+      "conclusion": "完成は発見の締切ではない。"
+    }
+  ]
+}

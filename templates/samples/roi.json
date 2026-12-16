@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "id": "sample-roi",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "費用対効果の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "roi",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "繰り返す作業を考える"
+    },
+    {
+      "id": 2,
+      "title": "資料の作り方を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "繰り返す作業",
+      "investment": "手順を直すための一時間",
+      "return": "一回につき十分の短縮",
+      "scene": "毎週の集計を簡単な式で置き換える。",
+      "explanation": "六回使えば短縮した時間が一時間になる。七回目からは、最初に使った時間を超える。保守の手間も見積もって判断する。",
+      "conclusion": "何度使うかで、改善の価値は変わる。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "資料の作り方",
+      "investment": "説明資料を作る二時間",
+      "return": "会議参加者八人の確認時間",
+      "scene": "結論を先にまとめて事前に共有する。",
+      "explanation": "一人当たり十五分短くなれば、全体で二時間が戻る。資料を作る人の時間だけでは得か損かを決められない。",
+      "conclusion": "自分の時計だけで費用を測らない。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-aphorism",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "短文・格言の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "aphorism",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "時間を考える"
+    },
+    {
+      "id": 2,
+      "title": "説明を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "時間",
+      "quote": "予定表が埋まったことと、仕事が進んだことは別だ。",
+      "explanation": "会議に参加した時間は測れるが、それだけで判断が進んだとは言えない。会議後に何が変わったかを見る。",
+      "conclusion": "忙しさを成果に換算しない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "説明",
+      "quote": "結論を探させる資料は、読者に仕事を渡している。",
+      "explanation": "何を判断してほしいかを最初に書けば、読者は必要な根拠を選んで読める。",
+      "conclusion": "読む人の時間も資料の費用だ。"
+    }
+  ]
+}

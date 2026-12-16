@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "id": "sample-dictionary",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "職場図鑑の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "dictionary",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "会議延長職人を考える"
+    },
+    {
+      "id": 2,
+      "title": "資料装飾職人を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "会議延長職人",
+      "definition": "終了五分前に新しい議題を持ち出し、全員の予定を延ばす人。",
+      "explanation": "重要な話なら別の時間を取ればいい。終わる直前に始めると、参加者は判断する時間を持てない。",
+      "conclusion": "終了時刻も会議の約束である。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "資料装飾職人",
+      "definition": "表の色と罫線には厳しいが、何を決める資料なのかには興味がない人。",
+      "explanation": "見た目は情報を伝える道具だ。意思決定につながらない装飾は、資料を作る人の趣味になる。",
+      "conclusion": "罫線を整える前に、論点を整える。"
+    }
+  ]
+}

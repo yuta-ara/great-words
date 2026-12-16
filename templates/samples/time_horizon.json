@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-time-horizon",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "時間軸の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "time_horizon",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "記録を残すを考える"
+    },
+    {
+      "id": 2,
+      "title": "小さな改善を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "記録を残す",
+      "now": "今日の作業を早く終わらせる。",
+      "later": "半年後、同じ作業を別の人が担当する。",
+      "explanation": "手順が残っていれば、半年後の担当者は試行錯誤を繰り返さずに済む。今の数分が未来の時間を守る。",
+      "conclusion": "明日の速さだけで仕事を評価しない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "小さな改善",
+      "now": "毎日五分かかる入力を見直す。",
+      "later": "一年間、同じ作業が続く。",
+      "explanation": "繰り返し回数が多い作業では、小さな短縮でも積み上がる。改善の手間を繰り返し回数と比べる。",
+      "conclusion": "一回の五分と、一年の五分は別の数字だ。"
+    }
+  ]
+}

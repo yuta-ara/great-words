@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-myth",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "誤解の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "myth",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "資料の厚さを考える"
+    },
+    {
+      "id": 2,
+      "title": "仕事の速さを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "資料の厚さ",
+      "myth": "ページが多いほど丁寧な説明だ。",
+      "reality": "結論が見つからない資料は、読む人の仕事を増やす。",
+      "explanation": "必要な数字と判断したいことを先に置けば、詳しい根拠は必要な人が読める。",
+      "conclusion": "丁寧さは厚さではない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "仕事の速さ",
+      "myth": "作業が速い人は雑だ。",
+      "reality": "確認を仕組みに組み込んで速く終える人もいる。",
+      "explanation": "手作業の確認を減らしても、確認の結果を検証できるなら品質と速度を両立できる。",
+      "conclusion": "手間と品質を同じものとして扱わない。"
+    }
+  ]
+}

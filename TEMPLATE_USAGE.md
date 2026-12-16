@@ -44,6 +44,10 @@
 | `future` | 未来予測 | `present`、`prediction` | `explanation`、`conclusion` |
 | `letter` | 手紙 | `recipient`、`letter_opening` | `explanation`、`conclusion` |
 
+## 原稿JSONサンプル（全31形式）
+
+[サンプル一覧](templates/samples/README.md) から形式ごとの完全なJSON見本を選ぶ。全31種類に2章・2項目を用意し、表示可能な全キーを収録した。執筆時には該当ファイルを複製して原稿の内容・ID・章・項目を差し替える。サンプルは books/ ではなく templates/samples/ に置き、書棚の対象にしない。
+
 ## 原稿の契約
 
 通常は schema_version: 2、id、title、chapters、items、template を指定する。各章に id と title、各項目に id、chapter、theme、テンプレートに応じた文字列を指定する。必須項目はレジストリの required を参照。章IDと項目IDは重複不可。左右とも表示できる本文が必要。空欄の任意項目とラベルは表示しない。template_labels で必要な表示名を変更できる。

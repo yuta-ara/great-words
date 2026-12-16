@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-contrast",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "二者比較の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "contrast",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "報告の順番を考える"
+    },
+    {
+      "id": 2,
+      "title": "改善の始め方を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "報告の順番",
+      "bad": "経緯を最初から長々と説明する。",
+      "good": "結論を先に伝え、根拠を後から示す。",
+      "explanation": "判断する人が欲しいのは、まず何が起きているかだ。経緯は疑問に答えるために使う。",
+      "conclusion": "結論を宝探しにしない。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "改善の始め方",
+      "bad": "新しい道具を買ってから使い道を探す。",
+      "good": "困っている作業を特定してから道具を選ぶ。",
+      "explanation": "買い物を先にすると、道具に合う問題を探すことになる。問題を先に決めれば、買わずに済む案も比べられる。",
+      "conclusion": "道具は解決策であって、目的ではない。"
+    }
+  ]
+}

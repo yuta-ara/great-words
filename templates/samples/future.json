@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-future",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "未来予測の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "future",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "資料作成の変化を考える"
+    },
+    {
+      "id": 2,
+      "title": "仕事の覚え方を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "資料作成の変化",
+      "present": "資料の体裁を整える作業に時間を使っている。",
+      "prediction": "作成の手間が減るほど、何を説明するかを決める力の重みが増す。",
+      "explanation": "道具が文章を作っても、判断に必要な材料を選ぶ仕事は残る。作成の速度と判断の質を分けて考える。",
+      "conclusion": "速く書ける時代ほど、何を書くかが問われる。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "仕事の覚え方",
+      "present": "操作手順を暗記する教育が中心になっている。",
+      "prediction": "検索と自動化が進むと、手順を覚えることより仕組みを理解する力が重要になる。",
+      "explanation": "画面が変わっても目的とデータの流れを理解していれば、新しい操作を学び直せる。",
+      "conclusion": "ボタンの位置より、押す理由を覚える。"
+    }
+  ]
+}

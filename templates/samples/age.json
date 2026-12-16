@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-age",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "年齢別の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "age",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "選択肢を増やす時期を考える"
+    },
+    {
+      "id": 2,
+      "title": "時間の使い方を変えるを考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "選択肢を増やす時期",
+      "age_range": "20代",
+      "scene": "初めての担当で、別の部署の仕事を見学する。",
+      "explanation": "仕事の種類を知っていれば、将来の選択肢が増える。最初から得意なことを一つに決める必要はない。",
+      "conclusion": "経験を増やすことは、選べる道を増やすことだ。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "時間の使い方を変える",
+      "age_range": "40代",
+      "scene": "経験のある作業を、自分以外の人にもできるようにする。",
+      "explanation": "自分が一番早く処理できる仕事でも、毎回自分が受け持てば、新しい課題に時間を使えない。",
+      "conclusion": "速く働く技術から、仕事を渡す技術へ。"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sample-priority",
+  "version": "1.0.0",
+  "status": "sample",
+  "title": "優先順位の原稿見本",
+  "subtitle": "JSON構造のサンプル",
+  "author": "荒木書店",
+  "template": "priority",
+  "category": "サンプル",
+  "layout": {
+    "paper": "A5",
+    "pages_per_topic": 2,
+    "orientation": "horizontal"
+  },
+  "chapters": [
+    {
+      "id": 1,
+      "title": "守る時間を考える"
+    },
+    {
+      "id": 2,
+      "title": "残す資料を考える"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "theme": "守る時間",
+      "keep": "家族と決めた時間",
+      "discard": "目的のない残業",
+      "explanation": "会社の予定だけを優先すると、終わりのない仕事が生活を占領する。先に守る時間を決めれば、残りの時間で仕事の順番を考えられる。",
+      "conclusion": "空いた時間を家族に渡すのではなく、先に時間を取る。"
+    },
+    {
+      "id": 2,
+      "chapter": 2,
+      "theme": "残す資料",
+      "keep": "判断に使う記録",
+      "discard": "誰も読まない転記資料",
+      "explanation": "資料の価値は存在することではなく使われることだ。保管が必要な記録を残し、用途のない転記を見直す。",
+      "conclusion": "資料の数ではなく、使い道を守る。"
+    }
+  ]
+}
