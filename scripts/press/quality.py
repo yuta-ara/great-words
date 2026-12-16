@@ -24,7 +24,8 @@ def score_review(review,record,authors):
         if not isinstance(questions,list) or len(questions)!=20:denied('REVIEW_INCOMPLETE')
         if [q.get('number') for q in questions]!=list(range(1,21)):denied('REVIEW_QUESTIONS')
         if any(type(q.get('points')) is not int or q['points'] not in (0,5) or not q.get('pointer') or not q.get('quote') or not q.get('reason') for q in questions):denied('REVIEW_EVIDENCE')
-        total=sum(q['points'] for q in questions)
+        from .history import review_result
+        total=review_result(target)['score']
         if total!=100 or target.get('score')!=total:denied('REVIEW_SCORE')
 def approval(record,private,key):
     p=private/'approvals'/record['id']/(record['input_sha256']+'.json')

@@ -1,7 +1,7 @@
 """Immutable, sharded lightweight catalogue and stable search/detail indices."""
-from .discover import sha,compact,PressError
+from .discover import ROOT,sha,compact,PressError
 from .build import FILES,write_json
-SHELF_VERSION=1
+SHELF_VERSION=['1',*[sha((ROOT/'web'/f).read_bytes()) for f in ('index.html','shelf.css','shelf.js')]]
 def order_key(record):
     rank=record['rank']
     # newer approved timestamp first, deterministic ties

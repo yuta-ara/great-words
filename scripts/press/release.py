@@ -4,7 +4,7 @@ from pathlib import Path
 from contextlib import contextmanager
 from .discover import ROOT,sha,PressError,read,ID
 from .validate import validate
-from .document import document
+from .document import document,body_characters
 from .build import FILES,verify_object,key_for,write_json
 from .quality import approval,denied
 from .catalog import make_catalog
@@ -52,6 +52,9 @@ def release(out,expected):
             if record['legacy']:continue
             b,raw=read(ROOT/'books'/(bid+'.json'));validate(b);doc=document(b)
             if sha(raw)!=record['input_sha256'] or key_for(doc,raw)!=record['key']:raise PressError('STALE_INPUT',exit_code=4)
+            meta=doc['meta'];expected_row={k:meta[k] for k in ('id','version','title','subtitle','author','category','description') if k in meta}
+            expected_row.update(count=sum(len(ch['items']) for ch in doc['toc']),key=record['key'],**{k:f'objects/{bid}/{record["key"]}/{f}' for k,f in [('thumb','thumb.jpg'),('html','book.html'),('epub','book.epub'),('pdf','book.pdf')]})
+            if record['row']!=expected_row or record['body_characters']!=body_characters(doc) or record['items']!=[i['anchor'][3:] for c in doc['toc'] for i in c['items']]:raise PressError('RECORD_MISMATCH',exit_code=4)
             if bid in old:
                 oldr=old[bid]
                 if record['row']['title']!=oldr['row']['title']:denied('TITLE_CONFLICT')
@@ -74,6 +77,8 @@ def release(out,expected):
 def switch(private,root,records):
     c=make_catalog(records,root)
     write_json(private/'releases'/(c['release']+'.json'),{'current':c,'records':records})
+    for f in ('index.html','shelf.css','shelf.js'):
+        target=root/f; tmp=target.with_suffix(target.suffix+'.tmp');shutil.copy2(ROOT/'web'/f,tmp);os.replace(tmp,target)
     write_json(root/'current.json',c);return {'release':c['release'],'total':len(records)}
 def rollback(to,expected):
     private,root,key=settings()

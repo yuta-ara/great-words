@@ -29,7 +29,11 @@
   }
   const prev=mk('前へ',()=>go(-1));const counter=document.createElement('span');counter.setAttribute('aria-live','polite');bar.append(counter);
   const next=mk('次へ',()=>go(1));
-  mk('目次',()=>{const toc=book.querySelector('#toc');if(toc)jump('toc')});
+  const dialog=document.createElement('dialog');dialog.id='toc-dialog';dialog.setAttribute('aria-label','目次');
+  const close=document.createElement('button');close.type='button';close.textContent='閉じる';close.onclick=()=>dialog.close();
+  const toc=book.querySelector('#toc')?.cloneNode(true);if(toc){toc.removeAttribute('id');dialog.append(close,toc)}
+  dialog.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();dialog.close();jump(a.getAttribute('href').slice(1))}});body.append(dialog);
+  mk('目次',()=>dialog.showModal());
   const toggle=mk('連続読み',()=>mode(!paged));body.append(bar);
   const style=document.createElement('style');style.textContent=`
     body.page-mode{padding:0;margin:0;max-width:none;overflow:hidden}
@@ -39,7 +43,7 @@
     .page-mode #reading-body{width:100vw;height:calc(100dvh - 58px);padding:14px clamp(16px,5vw,40px);column-width:calc(100vw - 2 * clamp(16px,5vw,40px));column-gap:calc(2 * clamp(16px,5vw,40px));column-fill:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}
     .page-mode #reading-body::-webkit-scrollbar{display:none}
     .page-mode article.compare{display:block}
-    .page-mode .cover{break-after:column}.page-mode .cover img{max-height:calc(100dvh - 200px)}.page-mode .turn-break{break-before:column}
+    .page-mode .cover{break-after:column;text-align:center}.page-mode .cover img{max-height:calc(100dvh - 94px);width:auto}.page-mode .cover h1,.page-mode .cover p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.page-mode #reading-body #toc{display:none}#toc-dialog{width:min(92vw,38em);max-height:80dvh;padding:20px;border:1px solid #b7aa94;border-radius:8px;background:#fbf9f3;color:#24211e;overflow:auto}#toc-dialog button{min-height:44px;padding:8px 16px}#toc-dialog a{display:inline-block;min-height:32px}.page-mode .turn-break{break-before:column}
     .page-mode h2,.page-mode h3{break-after:avoid}.page-mode p{orphans:2;widows:2}
     @media(max-height:360px){.page-mode .cover img{max-height:110px}}
   `;document.head.append(style);

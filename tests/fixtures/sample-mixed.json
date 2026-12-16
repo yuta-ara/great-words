@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "id": "sample-mixed",
+  "version": "1.0.0",
+  "title": "表示の安全性と長い題の組版を同時に確かめる見本",
+  "author": "荒木書店",
+  "subtitle": "記号・資料・長い文字列",
+  "language": "ja",
+  "category": "組版試験",
+  "template": "flow",
+  "cover": {"palette":"ink"},
+  "as_of":"2026-12-17",
+  "sources": [{"id":"source-a","title":"架空の資料","locator":"試験資料 p. 1"}],
+  "chapters":[{"id":"c1","title":"順序の試験","lead":"次の項目は組版のためだけの架空の例である。","items":[
+    {"id":"u1","title":"記号と部品","blocks":[{"type":"p","text":"記号の文字列は <script> & \" と表示する。HTMLとして解釈しない。"},
+      {"type":"speech","speaker":"係員","text":"「ここは原文の順です」"},
+      {"type":"quote","text":"「試験引用」","source_id":"source-a"},
+      {"type":"list","ordered":true,"entries":["項目一","項目二"]},
+      {"type":"table","caption":"検証表","headers":["名前","値"],"rows":[["甲","10"],["乙","20"]]},
+      {"type":"formula","text":"2 + 3 = 5","reading":"二に三を加えると五になる。"}],"source_ids":["source-a"]},
+    {"id":"u2","title":"左右の試験","template":"compare","split":1,"blocks":[{"type":"p","label":"左","text":"第一の文章。"},{"type":"p","label":"右","text":"第二の文章。"}]},
+    {"id":"u3","title":"改頁の試験","template":"turn","split":1,"blocks":[{"type":"p","text":"この後は改頁を希望する。"},{"type":"p","text":"二つ目の文章は消えない。"}]}
+  ]}]
+}

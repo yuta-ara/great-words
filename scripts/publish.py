@@ -19,8 +19,10 @@ def selected(a):
         if len(ps)!=1:raise PressError('UNKNOWN_ID',detail=a.id)
         return ps
     if getattr(a,'base',None):
+        if not (outdir(a.out)/'records').is_dir():return allpaths
         ref=subprocess.check_output(['git','rev-parse','--verify',a.base+'^{commit}'],cwd=ROOT,text=True).strip()
-        changed=subprocess.check_output(['git','diff','--name-only','-z',ref,'HEAD','--','books'],cwd=ROOT).decode().split('\0')
+        changed=subprocess.check_output(['git','diff','--name-only','-z',ref,'HEAD'],cwd=ROOT).decode().split('\0')
+        if any(s.startswith(('scripts/press/','schemas/','web/')) or s in ('requirements-press.txt','scripts/publish.py') for s in changed):return allpaths
         candidates=set(changed);return [p for p in allpaths if p.relative_to(ROOT).as_posix() in candidates]
     return allpaths
 def main():
@@ -32,12 +34,32 @@ def main():
     v=sub.add_parser('verify');v.add_argument('--out',required=True);v.add_argument('--structural-only',action='store_true')
     r=sub.add_parser('release');r.add_argument('--out',required=True);r.add_argument('--expected',required=True)
     r=sub.add_parser('rollback');r.add_argument('--to',required=True);r.add_argument('--expected',required=True)
+    r=sub.add_parser('preview');r.add_argument('--out',required=True);r.add_argument('--site',required=True)
+    sub.add_parser('duplicates')
     a=parser.parse_args()
     phase=a.action
     def error(p,e,raw=None):
         if not isinstance(e,PressError):e=PressError('INTERNAL',detail=type(e).__name__,exit_code=3)
         emit(phase,'failure',p,code=e.code,pointer=e.pointer,detail=e.detail,input_sha256=sha(raw) if raw else None);return e.exit_code
     try:
+        if phase=='preview':
+            from press.preview import preview
+            result=preview(outdir(a.out),outdir(a.site));emit(phase,'success',**result);return 0
+        if phase=='duplicates':
+            from press.quality import duplicate_candidates
+            from press.render import expected_values
+            items=[]
+            for p in paths():
+                b,raw=read(p);validate(b);d=document(b);key=None;values=[]
+                for n in d['ordered_nodes']:
+                    if n['kind'] in ('item','chapter','source','as_of'):
+                        if key:items.append((key,' '.join(values)))
+                        key=b['id']+':'+n['anchor'] if n['kind']=='item' else None;values=[]
+                    if key and n['kind']=='block':
+                        values.extend(expected_values({'ordered_nodes':[n]}))
+                if key:items.append((key,' '.join(values)))
+            for x,y,score in duplicate_candidates(items):emit(phase,'candidate',x,other=y,similarity=score)
+            emit(phase,'summary',total=len(items));return 0
         if phase in ('release','rollback'):
             from press.release import release,rollback
             result=release(outdir(a.out),a.expected) if phase=='release' else rollback(a.to,a.expected)
