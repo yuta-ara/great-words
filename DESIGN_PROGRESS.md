@@ -1,6 +1,6 @@
 # 荒木書店 制作設計 共有進捗
 
-v1.0 ｜ 設計中 ｜ 2026-12-17 ｜ design/araki-production-v1 → main
+v1.0 ｜ 全設計確定 ｜ 2026-12-17 ｜ design/araki-production-v1 → main
 
 設計担当は共通仕様、編集ガイド、審査、代表例と移行計画を担当。GPT-6.2 は確定済みの設計単位から別ブランチで実装、試験、移行、公開作業を担当。人間がテーマとネタを決める。既存書籍本文、EDITORIAL_GUIDE.md v3.0（428e29c）、他スレッドの成果物は保護する。設計担当は実装・本番に触れない。
 
@@ -9,8 +9,19 @@ v1.0 ｜ 設計中 ｜ 2026-12-17 ｜ design/araki-production-v1 → main
 | A 編集 | QUALITY_GUIDE / REVISION_GUIDE / STRUCTURE_GUIDE / BRAND_GUIDE / TITLE_GUIDE | v1.0 確定・実装着手可 |
 | B 入稿・組版 | JSON_ARCHITECTURE / DESIGN_GUIDE / COVER_GUIDE | v1.0 確定・実装着手可 |
 | C 基準例 | BENCHMARK_GUIDE / editorial/examples / editorial/benchmark | v1.0 確定・実装着手可 |
-| D 引継ぎ | IMPLEMENTATION_SPEC / AGENTS | 設計中 |
+| D 引継ぎ | IMPLEMENTATION_SPEC / AGENTS | v1.0 確定・実装着手可 |
 
-確定版はリポジトリ直下の各文書と指定のデータに保存する。再開時はこの表、設計ブランチ先頭、mainとの差分を照合し、最初の未完区分から作業する。実装着手後の変更は版、理由、影響先、旧版の扱い、再試験をここに追記する。
+確定版はリポジトリ直下の各文書と指定のデータに保存する。再開時はこの表、設計ブランチ先頭、mainとの差分を照合し、未完がなければ IMPLEMENTATION_SPEC.md の P0 から実装する。実装着手後の変更は版、理由、影響先、旧版の扱い、再試験をここに追記する。
 
 変更履歴　v1.0 初版。実装済み仕様の変更なし。
+
+## 実装担当の入口
+
+[AGENTS.md](AGENTS.md) → [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md) のP0から開始。仕様の確定と動作の検証は区別する。セクション別に以下を参照。
+
+- 編集は [BRAND_GUIDE.md](BRAND_GUIDE.md)、[EDITORIAL_GUIDE.md](EDITORIAL_GUIDE.md)（参照専用）、[TITLE_GUIDE.md](TITLE_GUIDE.md)、[STRUCTURE_GUIDE.md](STRUCTURE_GUIDE.md)
+- 審査と改稿は [QUALITY_GUIDE.md](QUALITY_GUIDE.md)、[REVISION_GUIDE.md](REVISION_GUIDE.md)、[BENCHMARK_GUIDE.md](BENCHMARK_GUIDE.md)
+- 入稿と媒体は [JSON_ARCHITECTURE.md](JSON_ARCHITECTURE.md)、[DESIGN_GUIDE.md](DESIGN_GUIDE.md)、[COVER_GUIDE.md](COVER_GUIDE.md)
+- 練習と評価は [reference-v1.json](editorial/examples/reference-v1.json) 20組と [anchors-v1.json](editorial/benchmark/anchors-v1.json) 10組。後者も公開資料のため、未知問題は別途非公開で用意する。
+
+設計時の確認範囲は旧定義31種、基準26冊の実効形式、v3見本3件の構造、代表例30組の形式と重複。実装、実機組版、独立評価の実測、移行、本番公開は未実施。着手後は実装側のブランチと対象版を照合する。
