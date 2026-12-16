@@ -1,0 +1,915 @@
+{
+  "schema_version": 2,
+  "templates": {
+    "tier": {
+      "name": "三段階比較",
+      "left": [
+        [
+          "question",
+          "問い"
+        ],
+        [
+          "third",
+          "三流"
+        ],
+        [
+          "second",
+          "二流"
+        ]
+      ],
+      "right": [
+        [
+          "first",
+          "一流"
+        ],
+        [
+          "explanation",
+          ""
+        ]
+      ],
+      "required": [
+        "question",
+        "third",
+        "second",
+        "first",
+        "explanation"
+      ]
+    },
+    "qa": {
+      "name": "問答・事例解説",
+      "left": [
+        [
+          "question",
+          "問い・事例"
+        ]
+      ],
+      "right": [
+        [
+          "answer",
+          "答え"
+        ],
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "question",
+        "answer",
+        "explanation"
+      ]
+    },
+    "contrast": {
+      "name": "二者比較",
+      "left": [
+        [
+          "bad",
+          "陥りやすい行動"
+        ],
+        [
+          "good",
+          "見直した行動"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "bad",
+        "good",
+        "explanation"
+      ]
+    },
+    "practical": {
+      "name": "実践コラム",
+      "left": [
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "scene",
+        "explanation"
+      ]
+    },
+    "satire": {
+      "name": "本音と建前・風刺",
+      "left": [
+        [
+          "spoken",
+          "表の発言"
+        ],
+        [
+          "inner_voice",
+          "心の字幕"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ]
+      ],
+      "required": [
+        "spoken",
+        "inner_voice",
+        "explanation"
+      ]
+    },
+    "speech": {
+      "name": "発言の見直し",
+      "left": [
+        [
+          "risky_statement",
+          "注意が必要な発言"
+        ],
+        [
+          "alternative",
+          "言い換え例"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ]
+      ],
+      "required": [
+        "risky_statement",
+        "alternative",
+        "explanation"
+      ]
+    },
+    "dictionary": {
+      "name": "職場図鑑",
+      "left": [
+        [
+          "definition",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "definition",
+        "explanation"
+      ]
+    },
+    "paradox": {
+      "name": "逆説コラム",
+      "left": [
+        [
+          "summary",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "philosophy": {
+      "name": "人生論",
+      "left": [
+        [
+          "summary",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "psychology": {
+      "name": "心理・行動分析",
+      "left": [
+        [
+          "summary",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "stop": {
+      "name": "やめること",
+      "left": [
+        [
+          "habit",
+          "やめること"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "代わりに"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "habit": {
+      "name": "習慣",
+      "left": [
+        [
+          "habit",
+          "習慣"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "practice",
+          "試し方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "reality": {
+      "name": "現実",
+      "left": [
+        [
+          "belief",
+          "世間の常識"
+        ],
+        [
+          "reality",
+          "実際"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "age": {
+      "name": "年齢別",
+      "left": [
+        [
+          "age_range",
+          "時期"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "regret": {
+      "name": "後悔",
+      "left": [
+        [
+          "regret",
+          "後悔"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "別の選択"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "hidden": {
+      "name": "本音と建前",
+      "left": [
+        [
+          "spoken",
+          "建前"
+        ],
+        [
+          "inner_voice",
+          "本音"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "signal": {
+      "name": "兆候",
+      "left": [
+        [
+          "signal",
+          "兆候"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "priority": {
+      "name": "優先順位",
+      "left": [
+        [
+          "keep",
+          "残すもの"
+        ],
+        [
+          "discard",
+          "捨てるもの"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "divergence": {
+      "name": "格差の要因",
+      "left": [
+        [
+          "path_a",
+          "選択A"
+        ],
+        [
+          "path_b",
+          "選択B"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "myth": {
+      "name": "誤解",
+      "left": [
+        [
+          "myth",
+          "思い込み"
+        ],
+        [
+          "reality",
+          "実際"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "roi": {
+      "name": "費用対効果",
+      "left": [
+        [
+          "investment",
+          "かけるもの"
+        ],
+        [
+          "return",
+          "得るもの"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "observation": {
+      "name": "人間観察",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "observation",
+          "気づいたこと"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "counterfactual": {
+      "name": "思考実験",
+      "left": [
+        [
+          "premise",
+          "もしも"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "negative_example": {
+      "name": "反面教師",
+      "left": [
+        [
+          "bad",
+          "失敗する行動"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "別のやり方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "survival": {
+      "name": "処世術",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "problem",
+          "困りごと"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "practice",
+          "切り抜け方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "time_horizon": {
+      "name": "時間軸",
+      "left": [
+        [
+          "now",
+          "今"
+        ],
+        [
+          "later",
+          "その先"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "failure": {
+      "name": "失敗学",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "failure",
+          "失敗"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "次の手"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "aphorism": {
+      "name": "短文・格言",
+      "left": [
+        [
+          "quote",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "math": {
+      "name": "数学的思考",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "formula",
+          "式・モデル"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "future": {
+      "name": "未来予測",
+      "left": [
+        [
+          "present",
+          "現在"
+        ],
+        [
+          "prediction",
+          "予測"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "letter": {
+      "name": "手紙",
+      "left": [
+        [
+          "recipient",
+          "宛先"
+        ],
+        [
+          "letter_opening",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    }
+  },
+  "books": {
+    "dx-three-levels": "tier",
+    "political-answers": "qa",
+    "deception": "contrast",
+    "ai-users": "contrast",
+    "fast-work": "practical",
+    "office-inner-voices": "satire",
+    "power-harassment": "qa",
+    "out-of-line": "speech",
+    "bad-at-work": "contrast",
+    "negotiation-business": "qa",
+    "negotiation-daily": "qa",
+    "office-craftsmen": "dictionary",
+    "play-at-work": "paradox",
+    "psychology-of-slacking": "psychology",
+    "sophistry": "qa",
+    "work-life-integrated": "philosophy",
+    "corporate-rpg-wiki": "satire",
+    "effort-roi": "roi",
+    "god-human-design": "counterfactual",
+    "human-bugs": "dictionary",
+    "life-expected-value": "math",
+    "office-mathematics": "math",
+    "professional-combat-power": "contrast",
+    "statistics-and-lies": "math",
+    "study-after-ai": "philosophy",
+    "why-useless-work": "paradox"
+  },
+  "legacy_scene_fallback": true,
+  "baseline_order": [
+    "dx-three-levels",
+    "political-answers",
+    "deception",
+    "ai-users",
+    "fast-work",
+    "office-inner-voices",
+    "power-harassment",
+    "out-of-line",
+    "bad-at-work",
+    "negotiation-business",
+    "negotiation-daily",
+    "office-craftsmen",
+    "play-at-work",
+    "psychology-of-slacking",
+    "sophistry",
+    "work-life-integrated",
+    "corporate-rpg-wiki",
+    "effort-roi",
+    "god-human-design",
+    "human-bugs",
+    "life-expected-value",
+    "office-mathematics",
+    "professional-combat-power",
+    "statistics-and-lies",
+    "study-after-ai",
+    "why-useless-work"
+  ],
+  "layout_map": {
+    "tier": "compare",
+    "qa": "turn",
+    "contrast": "compare",
+    "practical": "flow",
+    "satire": "compare",
+    "speech": "compare",
+    "dictionary": "flow",
+    "paradox": "flow",
+    "philosophy": "flow",
+    "psychology": "flow",
+    "stop": "flow",
+    "habit": "flow",
+    "reality": "compare",
+    "age": "flow",
+    "regret": "flow",
+    "hidden": "compare",
+    "signal": "flow",
+    "priority": "compare",
+    "divergence": "compare",
+    "myth": "compare",
+    "roi": "compare",
+    "observation": "flow",
+    "counterfactual": "turn",
+    "negative_example": "flow",
+    "survival": "flow",
+    "time_horizon": "compare",
+    "failure": "flow",
+    "aphorism": "turn",
+    "math": "turn",
+    "future": "compare",
+    "letter": "flow"
+  }
+}

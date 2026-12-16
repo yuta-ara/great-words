@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "id": "sample-turn",
+  "version": "1.0.0",
+  "title": "余った一席",
+  "author": "荒木書店",
+  "category": "随筆",
+  "language": "ja",
+  "template": "turn",
+  "cover": {
+    "palette": "red"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "昼の風景",
+      "items": [
+        {
+          "id": "u1",
+          "title": "予約席",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "開店前に満席の食堂で、店主が椅子を一つ空けておいた。"
+            },
+            {
+              "type": "p",
+              "text": "昼休みの終わりに、ようやく店主が座った。"
+            }
+          ],
+          "split": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "id": "sample-flow",
+  "version": "1.0.0",
+  "title": "棚の左端",
+  "author": "荒木書店",
+  "category": "随筆",
+  "language": "ja",
+  "template": "flow",
+  "cover": {
+    "palette": "paper"
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "昼の風景",
+      "items": [
+        {
+          "id": "u1",
+          "title": "在庫の確認",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "棚卸しの途中で「今いくつ？」と聞く。"
+            },
+            {
+              "type": "p",
+              "text": "新人は棚の左端へ戻った。「ひとつ」"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
