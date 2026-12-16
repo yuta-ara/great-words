@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "templates": {
     "tier": {
       "name": "三段階比較",
@@ -24,8 +24,15 @@
         ],
         [
           "explanation",
-          "解説"
+          ""
         ]
+      ],
+      "required": [
+        "question",
+        "third",
+        "second",
+        "first",
+        "explanation"
       ]
     },
     "qa": {
@@ -43,12 +50,17 @@
         ],
         [
           "explanation",
-          "解説"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "question",
+        "answer",
+        "explanation"
       ]
     },
     "contrast": {
@@ -66,12 +78,17 @@
       "right": [
         [
           "explanation",
-          "理由"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "bad",
+        "good",
+        "explanation"
       ]
     },
     "practical": {
@@ -79,18 +96,22 @@
       "left": [
         [
           "scene",
-          "場面"
+          ""
         ]
       ],
       "right": [
         [
           "explanation",
-          "仕事術"
+          ""
         ],
         [
           "conclusion",
-          "要点"
+          ""
         ]
+      ],
+      "required": [
+        "scene",
+        "explanation"
       ]
     },
     "satire": {
@@ -108,8 +129,13 @@
       "right": [
         [
           "explanation",
-          "職場の考察"
+          ""
         ]
+      ],
+      "required": [
+        "spoken",
+        "inner_voice",
+        "explanation"
       ]
     },
     "speech": {
@@ -127,8 +153,13 @@
       "right": [
         [
           "explanation",
-          "判断のポイント"
+          ""
         ]
+      ],
+      "required": [
+        "risky_statement",
+        "alternative",
+        "explanation"
       ]
     },
     "dictionary": {
@@ -136,18 +167,22 @@
       "left": [
         [
           "definition",
-          "典型的な行動"
+          ""
         ]
       ],
       "right": [
         [
           "explanation",
-          "考察"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "definition",
+        "explanation"
       ]
     },
     "paradox": {
@@ -155,18 +190,21 @@
       "left": [
         [
           "summary",
-          "逆説"
+          ""
         ]
       ],
       "right": [
         [
           "explanation",
-          "理由"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "explanation"
       ]
     },
     "philosophy": {
@@ -174,18 +212,21 @@
       "left": [
         [
           "summary",
-          "視点"
+          ""
         ]
       ],
       "right": [
         [
           "explanation",
-          "考察"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "explanation"
       ]
     },
     "psychology": {
@@ -193,18 +234,591 @@
       "left": [
         [
           "summary",
-          "心理の仕組み"
+          ""
         ]
       ],
       "right": [
         [
           "explanation",
-          "考察"
+          ""
         ],
         [
           "conclusion",
-          "結論"
+          ""
         ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "stop": {
+      "name": "やめること",
+      "left": [
+        [
+          "habit",
+          "やめること"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "代わりに"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "habit": {
+      "name": "習慣",
+      "left": [
+        [
+          "habit",
+          "習慣"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "practice",
+          "試し方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "reality": {
+      "name": "現実",
+      "left": [
+        [
+          "belief",
+          "世間の常識"
+        ],
+        [
+          "reality",
+          "実際"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "age": {
+      "name": "年齢別",
+      "left": [
+        [
+          "age_range",
+          "時期"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "regret": {
+      "name": "後悔",
+      "left": [
+        [
+          "regret",
+          "後悔"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "別の選択"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "hidden": {
+      "name": "本音と建前",
+      "left": [
+        [
+          "spoken",
+          "建前"
+        ],
+        [
+          "inner_voice",
+          "本音"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "signal": {
+      "name": "兆候",
+      "left": [
+        [
+          "signal",
+          "兆候"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "priority": {
+      "name": "優先順位",
+      "left": [
+        [
+          "keep",
+          "残すもの"
+        ],
+        [
+          "discard",
+          "捨てるもの"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "divergence": {
+      "name": "格差の要因",
+      "left": [
+        [
+          "path_a",
+          "選択A"
+        ],
+        [
+          "path_b",
+          "選択B"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "myth": {
+      "name": "誤解",
+      "left": [
+        [
+          "myth",
+          "思い込み"
+        ],
+        [
+          "reality",
+          "実際"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "roi": {
+      "name": "費用対効果",
+      "left": [
+        [
+          "investment",
+          "かけるもの"
+        ],
+        [
+          "return",
+          "得るもの"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "observation": {
+      "name": "人間観察",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "observation",
+          "気づいたこと"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "counterfactual": {
+      "name": "思考実験",
+      "left": [
+        [
+          "premise",
+          "もしも"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "negative_example": {
+      "name": "反面教師",
+      "left": [
+        [
+          "bad",
+          "失敗する行動"
+        ],
+        [
+          "scene",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "別のやり方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "survival": {
+      "name": "処世術",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "problem",
+          "困りごと"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "practice",
+          "切り抜け方"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "time_horizon": {
+      "name": "時間軸",
+      "left": [
+        [
+          "now",
+          "今"
+        ],
+        [
+          "later",
+          "その先"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "failure": {
+      "name": "失敗学",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "failure",
+          "失敗"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "alternative",
+          "次の手"
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "aphorism": {
+      "name": "短文・格言",
+      "left": [
+        [
+          "quote",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "math": {
+      "name": "数学的思考",
+      "left": [
+        [
+          "scene",
+          ""
+        ],
+        [
+          "formula",
+          "式・モデル"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "future": {
+      "name": "未来予測",
+      "left": [
+        [
+          "present",
+          "現在"
+        ],
+        [
+          "prediction",
+          "予測"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
+      ]
+    },
+    "letter": {
+      "name": "手紙",
+      "left": [
+        [
+          "recipient",
+          "宛先"
+        ],
+        [
+          "letter_opening",
+          ""
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          ""
+        ],
+        [
+          "conclusion",
+          ""
+        ]
+      ],
+      "required": [
+        "explanation"
       ]
     }
   },
@@ -224,6 +838,17 @@
     "play-at-work": "paradox",
     "psychology-of-slacking": "psychology",
     "sophistry": "qa",
-    "work-life-integrated": "philosophy"
-  }
+    "work-life-integrated": "philosophy",
+    "corporate-rpg-wiki": "satire",
+    "effort-roi": "roi",
+    "god-human-design": "counterfactual",
+    "human-bugs": "dictionary",
+    "life-expected-value": "math",
+    "office-mathematics": "math",
+    "professional-combat-power": "contrast",
+    "statistics-and-lies": "math",
+    "study-after-ai": "philosophy",
+    "why-useless-work": "paradox"
+  },
+  "legacy_scene_fallback": true
 }
