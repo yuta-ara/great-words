@@ -17,4 +17,10 @@
 - 現行PDFは既存原稿が短いため180頁に達しない。原稿を改変・水増しして合格させない。
 - 旧Webはtierのquestionを見出しとして出していたため新互換層は同じ本文を保つ。compareでラベル補足が発生した箇所は変換台帳へ記録。新レイアウトは旧ページ割りの複製ではない。
 - 公開前の仕上げ: `python scripts/publish.py validate --all`; `python -m unittest discover -s tests/press -v`; `python tests/press/media_smoke.py`; `python scripts/publish.py build --all --out /tmp/araki-out --epubcheck`; `python scripts/publish.py verify --out /tmp/araki-out`; `python scripts/publish.py preview --out /tmp/araki-out --site /tmp/araki-site`; `python tests/press/browser_smoke.py /tmp/araki-site`。
-- GitHub Actionsの実行結果、公開範囲、mainとの非衝突、未完事項を確認後だけ統合。本番currentは承認・全検証・復旧確認まで触らない。
+- 本番currentは承認・全検証・復旧確認まで触らない。
+
+## Astraへの引継ぎ（2026-12-17 JST）
+- ユーザーの即時統合指示により、PR #1をmainへ統合済み。merge commit: `80e7f193d74fcdef52f9f0fae02dc6991730b48d`。39件すべて新規ファイル、設計書・旧原稿に変更なし。旧本番経路も変更なし。切戻しは当該merge commitをrevert可能。
+- 統合時点のPR CIは実行中。完了・合格扱いにしない。実行: https://github.com/yuta-ara/great-words/actions/runs/49920005921 。main側の最新CIも確認し、不合格を修正すること。
+- 追加実測：一時Git repoでv3 JSON追加1個→差分組版1冊、変更なしの再実行は2冊ともreused=true。合成JPEG付き図・表紙の三媒体成功、EPUBCheck成功。Chromium模擬1万冊は初回100冊、棚片1回、本文先読み0、検索片10件で末尾IDを検索成功。既存26冊の生成PDF全頁のフォント辞書の機械検査は未埋込0（全頁目視校正ではない）。一時領域の合成署名・合成審査で片票、自己承認、旧SHA、許可なし、失格、撤回、95点、39,999字、179/221頁を拒否、180/220頁の分量関門を確認。実書籍の審査・承認ではない。
+- AstraはまずmainのAGENTS.md、IMPLEMENTATION_SPEC.md、当ファイルを読み、CI確認→保留・再開事項の順に実施。1000組への残858、独立審査、残りP4/P5試験、本番移行・公開の検証は未完。公開先・署名者・承認条件が確定するまで旧本番を維持。旧26冊やAstra設計書を編集しない。
