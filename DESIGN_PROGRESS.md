@@ -7,7 +7,7 @@ v1.0 ｜ 設計中 ｜ 2026-12-17 ｜ design/araki-production-v1 → main
 | 区分 | ファイル | 状態 |
 |---|---|---|
 | A 編集 | QUALITY_GUIDE / REVISION_GUIDE / STRUCTURE_GUIDE / BRAND_GUIDE / TITLE_GUIDE | v1.0 確定・実装着手可 |
-| B 入稿・組版 | JSON_ARCHITECTURE / DESIGN_GUIDE / COVER_GUIDE | 設計中 |
+| B 入稿・組版 | JSON_ARCHITECTURE / DESIGN_GUIDE / COVER_GUIDE | v1.0 確定・実装着手可 |
 | C 基準例 | BENCHMARK_GUIDE / editorial/examples / editorial/benchmark | 設計中 |
 | D 引継ぎ | IMPLEMENTATION_SPEC / AGENTS | 設計中 |
 
