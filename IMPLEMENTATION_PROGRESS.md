@@ -33,3 +33,9 @@
 - 本番公開先はGitHub Pagesの現行main静的公開を利用する。空のcurrent/manifestを生成し、公開する。非公開レビュー領域と署名キー、承認済み出力保管先の未設定は引き続き保留。新刊の自動判定・公開を安全に有効化するにはこれらの設定と配信先への接続が必須。空棚公開と新刊刊行の完了は区別する。
 - 再開: 最新main・Actions・Pagesの公開結果を確認。失敗は修正し、旧公開物を不用意に復活させない。新刊の審査・公開許可、外部配信設定、初回本番切替、残りP4/P5試験を実施。旧26冊の再公開には別途人の許可が必要。
 - 追加確認：v3の4見本（3基本紙面＋混在）を三媒体生成、EPUBCheck成功。4見本のローカル試読棚で4画面サイズの操作と全4冊の本文を確認。
+
+## 統合・公開実績（2026-12-17 JST）
+- PR #2 をmainへ統合済み。merge commit `72825312bd526d3cfe5a627ce978f8173b182eb6`。GitHub上のmain booksは `.gitkeep` のみ。旧26冊のJSON・旧配布物を削除し、旧版はGit履歴で復元可能。
+- [GitHub Pagesデプロイ](https://github.com/yuta-ara/great-words/actions/runs/49922850737) 成功。実公開URL https://yuta-ara.github.io/great-words/ を実ブラウザで再読込し、新本棚と「現在公開中の書籍はありません。」を確認した。
+- [初回v3 main CI](https://github.com/yuta-ara/great-words/actions/runs/49920945596) 成功。[取り下げ後main CI](https://github.com/yuta-ara/great-words/actions/runs/49922853613) は確認時に実行中。未検証項目は完了扱いしない。
+- 新刊の生成・検証はbooksへの追加でCIが検出する。新刊の本番自動刊行は署名済みの独立承認、非公開管理領域、外部配信先の初期設定と実接続が未完。公開済みの空棚と区別する。
