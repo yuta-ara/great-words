@@ -130,6 +130,82 @@
           "判断のポイント"
         ]
       ]
+    },
+    "dictionary": {
+      "name": "職場図鑑",
+      "left": [
+        [
+          "definition",
+          "典型的な行動"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "考察"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
+    },
+    "paradox": {
+      "name": "逆説コラム",
+      "left": [
+        [
+          "summary",
+          "逆説"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "理由"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
+    },
+    "philosophy": {
+      "name": "人生論",
+      "left": [
+        [
+          "summary",
+          "視点"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "考察"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
+    },
+    "psychology": {
+      "name": "心理・行動分析",
+      "left": [
+        [
+          "summary",
+          "心理の仕組み"
+        ]
+      ],
+      "right": [
+        [
+          "explanation",
+          "考察"
+        ],
+        [
+          "conclusion",
+          "結論"
+        ]
+      ]
     }
   },
   "books": {
@@ -140,6 +216,14 @@
     "fast-work": "practical",
     "office-inner-voices": "satire",
     "power-harassment": "qa",
-    "out-of-line": "speech"
+    "out-of-line": "speech",
+    "bad-at-work": "contrast",
+    "negotiation-business": "qa",
+    "negotiation-daily": "qa",
+    "office-craftsmen": "dictionary",
+    "play-at-work": "paradox",
+    "psychology-of-slacking": "psychology",
+    "sophistry": "qa",
+    "work-life-integrated": "philosophy"
   }
 }
