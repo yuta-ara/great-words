@@ -1,0 +1,1356 @@
+{
+  "guide_version": "2.1",
+  "review_date": "2026-12-16",
+  "review_type": "author_self_review",
+  "scope": "今回追加した5冊の第1稿75項目。既刊は対象外。",
+  "method": "全項目の本文を対象とした編集上の判断。得点は読者の実測値ではない。減点理由は代表的な改稿課題を項目ごとに記載。独立審査は未実施。",
+  "books": [
+    {
+      "id": "negotiation-daily",
+      "title": "交渉の極意 日常編",
+      "manuscript_path": "books/negotiation-daily.json",
+      "manuscript_version": "0.1.0",
+      "blob_sha": "f2fe9f150aa7b4f8244bdf7a78e9210d296732a7",
+      "items_count": 15,
+      "target_items": 50,
+      "item_average": 83.5,
+      "item_min": 78,
+      "item_max": 88,
+      "items": [
+        {
+          "id": 1,
+          "theme": "値引きの前に、何を買うかを決める",
+          "scores": {
+            "originality": 15,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 83,
+          "deduction_and_revision": "割引の罠は定番。二案の総支払額と不要機能を具体化して判断を逆転させる。",
+          "status": "revise"
+        },
+        {
+          "id": 2,
+          "theme": "断れる場所に立つ",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "代替案の質が未比較。買わない選択の費用も含め、出口の有無で同じ提示額への反応が変わる例を作る。",
+          "status": "revise"
+        },
+        {
+          "id": 3,
+          "theme": "最初の金額を世界の中心にしない",
+          "scores": {
+            "originality": 13,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 79,
+          "deduction_and_revision": "初値の話が一般的。状態の異なる中古品を同じ基準で比べない具体的な失敗例を加える。",
+          "status": "revise"
+        },
+        {
+          "id": 4,
+          "theme": "沈黙を埋めるために譲らない",
+          "scores": {
+            "originality": 17,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 8
+          },
+          "total": 84,
+          "deduction_and_revision": "沈黙の場面を会話として再現し、考えている相手と拒否した相手を区別する返答例を入れる。",
+          "status": "revise"
+        },
+        {
+          "id": 5,
+          "theme": "値段以外の通貨を探す",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "比喩が説明より先走る。店側と客側の負担差が大きい配送条件を具体的に示す。",
+          "status": "revise"
+        },
+        {
+          "id": 6,
+          "theme": "苦情は判決文から始めない",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 14,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 88,
+          "deduction_and_revision": "店長育成のオチはよい。交換できない場合の代替提案まで短い会話で描く。",
+          "status": "revise"
+        },
+        {
+          "id": 7,
+          "theme": "家事は回数より拘束時間",
+          "scores": {
+            "originality": 18,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "拘束時間と自由度の違いを夜間対応の実例で見せ、数だけで公平と決めない条件を明示する。",
+          "status": "revise"
+        },
+        {
+          "id": 8,
+          "theme": "いつでもいい、を真に受けない",
+          "scores": {
+            "originality": 14,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 81,
+          "deduction_and_revision": "二択が押し付けにならないケースを会話で示す。日程候補を出す側の負担も扱う。",
+          "status": "revise"
+        },
+        {
+          "id": 9,
+          "theme": "お願いと命令を区別する",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "共有責任の相談と個人的依頼を二つの具体場面で対比する。見出しと結末の重複を減らす。",
+          "status": "revise"
+        },
+        {
+          "id": 10,
+          "theme": "昔の貸しを請求書にしない",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 85,
+          "deduction_and_revision": "親切の返済期待が正当な場合もある。明示の約束と暗黙の期待の違いを描く。",
+          "status": "revise"
+        },
+        {
+          "id": 11,
+          "theme": "謝罪と補償は別々に話す",
+          "scores": {
+            "originality": 16,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 81,
+          "deduction_and_revision": "破損物の具体性がない。修理費と謝罪の二軸を架空の貸借例で見せる。",
+          "status": "revise"
+        },
+        {
+          "id": 12,
+          "theme": "断るときに理由を増築しない",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "断り方の会話を完成させる。ゲーム比喩がなくても成立する結末に磨く。",
+          "status": "revise"
+        },
+        {
+          "id": 13,
+          "theme": "感情が高いときは議題を保存する",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 8
+          },
+          "total": 78,
+          "deduction_and_revision": "バックアップ比喩が機械的。中断が放置に変わる条件と再開文を具体化する。",
+          "status": "revise"
+        },
+        {
+          "id": 14,
+          "theme": "その場で勝って翌月に負ける",
+          "scores": {
+            "originality": 16,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 82,
+          "deduction_and_revision": "駐車場所の利害が曖昧。権利を守りつつ運用で譲れる点を実例化する。",
+          "status": "revise"
+        },
+        {
+          "id": 15,
+          "theme": "合意は記憶より短いメモ",
+          "scores": {
+            "originality": 15,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "旅行精算の記録例を一文入れる。キャンセルの負担を事前に合意する重要性を深める。",
+          "status": "revise"
+        }
+      ],
+      "book_review": {
+        "scores": {
+          "concept": 16,
+          "coverage_depth": 12,
+          "variation": 13,
+          "voice": 15,
+          "completion_evidence": 8
+        },
+        "total": 64,
+        "deduction_and_revision": "買い物から関係維持へ進む構成は自然だが、家賃・修理・予約・境界線など交渉の類型が不足。質問→正答→説明の単調さと、比喩で締める反復が目立つ。15/50項目。"
+      },
+      "major_issues": [],
+      "completion_status": "incomplete",
+      "independent_review": "pending",
+      "decision": "not_approved"
+    },
+    {
+      "id": "negotiation-business",
+      "title": "交渉の極意 仕事編",
+      "manuscript_path": "books/negotiation-business.json",
+      "manuscript_version": "0.1.0",
+      "blob_sha": "10163f0a5e61120f1ac286c3e001a2a14e945670",
+      "items_count": 15,
+      "target_items": 50,
+      "item_average": 83.6,
+      "item_min": 78,
+      "item_max": 88,
+      "items": [
+        {
+          "id": 1,
+          "theme": "会議の前に交渉は始まっている",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "事前相談と根回しの境界を具体化し、保守担当の反対で仕様を変えた場面を書く。",
+          "status": "revise"
+        },
+        {
+          "id": 2,
+          "theme": "賛成する人と決める人は違う",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "購買権限の確認を営業の会話として描き、賛成者の役割も明示する。",
+          "status": "revise"
+        },
+        {
+          "id": 3,
+          "theme": "要求を聞く前に理由を聞く",
+          "scores": {
+            "originality": 16,
+            "specificity": 14,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "納期要求を分解する質問例を追加。部分納品が無意味な場合も対照する。",
+          "status": "revise"
+        },
+        {
+          "id": 4,
+          "theme": "納期を譲るなら範囲も動かす",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "三機能と全機能の比較を納期・工数の架空数値で示し、増員が逆効果の条件を加える。",
+          "status": "revise"
+        },
+        {
+          "id": 5,
+          "theme": "値引きは交換条件にする",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 82,
+          "deduction_and_revision": "一割値引きと発注確約を比較する小さな計算例を作る。条件が価値を生まない場合も明示。",
+          "status": "revise"
+        },
+        {
+          "id": 6,
+          "theme": "見積書の外側を計算する",
+          "scores": {
+            "originality": 14,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 81,
+          "deduction_and_revision": "総費用は定番。安い見積もりが運用工数で逆転する架空の計算を本文に入れる。",
+          "status": "revise"
+        },
+        {
+          "id": 7,
+          "theme": "譲歩に名前をつける",
+          "scores": {
+            "originality": 18,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "例外が標準化する過程を二回の依頼で描く。サービス残業の比喩と実際の商取引を区別する。",
+          "status": "revise"
+        },
+        {
+          "id": 8,
+          "theme": "反対意見は無料の事前テスト",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "反対理由を試験項目に変換した例を具体化。検証不能な価値判断の扱いも示す。",
+          "status": "revise"
+        },
+        {
+          "id": 9,
+          "theme": "予算がない、の意味を分解する",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "予算なしの四類型を発言例と次の一手で対照させる。壁の比喩は再考。",
+          "status": "revise"
+        },
+        {
+          "id": 10,
+          "theme": "責任だけ引き取らない",
+          "scores": {
+            "originality": 18,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 88,
+          "deduction_and_revision": "名目責任者が制御できない具体的な意思決定を描き、権限交渉の文例を入れる。",
+          "status": "revise"
+        },
+        {
+          "id": 11,
+          "theme": "交渉を終える条件を決める",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 82,
+          "deduction_and_revision": "結論を求めない探索会議との区別を追加し、再オープンの条件を示す。",
+          "status": "revise"
+        },
+        {
+          "id": 12,
+          "theme": "給与交渉は自己評価の発表会ではない",
+          "scores": {
+            "originality": 14,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 78,
+          "deduction_and_revision": "貢献指標だけでは給与が動かない制度的制約を深掘りし、面談文例を作る。",
+          "status": "revise"
+        },
+        {
+          "id": 13,
+          "theme": "口約束を宿題に変えない",
+          "scores": {
+            "originality": 13,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 8
+          },
+          "total": 78,
+          "deduction_and_revision": "日常編15と重複。仕様変更・担当者・承認権限を含む合意メモ例に特化する。",
+          "status": "revise"
+        },
+        {
+          "id": 14,
+          "theme": "撤退基準を席に持ち込む",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "埋没費用は定番。案件獲得の評価と契約後採算の評価が分離する構造を描く。",
+          "status": "revise"
+        },
+        {
+          "id": 15,
+          "theme": "次の交渉に信用を残す",
+          "scores": {
+            "originality": 16,
+            "specificity": 11,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 82,
+          "deduction_and_revision": "見落とした条件が何か不明。相手の誤認が納品後に発覚する具体例と事前確認の方法を描く。",
+          "status": "revise"
+        }
+      ],
+      "book_review": {
+        "scores": {
+          "concept": 16,
+          "coverage_depth": 13,
+          "variation": 14,
+          "voice": 15,
+          "completion_evidence": 8
+        },
+        "total": 66,
+        "deduction_and_revision": "実務の論点は妥当だが、交渉の決裂・権力差・複数当事者・不確実性に不足。具体的な提案文や数字の比較が少なく、仕事術一般に寄る。15/50項目。"
+      },
+      "major_issues": [],
+      "completion_status": "incomplete",
+      "independent_review": "pending",
+      "decision": "not_approved"
+    },
+    {
+      "id": "work-life-integrated",
+      "title": "仕事とプライベートを分けるな",
+      "manuscript_path": "books/work-life-integrated.json",
+      "manuscript_version": "0.1.0",
+      "blob_sha": "2f27cd0885293761f0cccc46589bf1cd1556cc7e",
+      "items_count": 15,
+      "target_items": 50,
+      "item_average": 84.1,
+      "item_min": 78,
+      "item_max": 90,
+      "items": [
+        {
+          "id": 1,
+          "theme": "仕事と人生は別の箱に入らない",
+          "scores": {
+            "originality": 18,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "中心命題は魅力的だが抽象的。仕事で得る経験と会社への従属を区別する一日の場面を置く。",
+          "status": "revise"
+        },
+        {
+          "id": 2,
+          "theme": "会社への忠誠と仕事への愛着は別物",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "職場の制度を嫌いながら技術を愛する人物像をさらに具体化する。",
+          "status": "revise"
+        },
+        {
+          "id": 3,
+          "theme": "休日を回復だけで終わらせない",
+          "scores": {
+            "originality": 18,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 14,
+            "heading_ending": 10,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 90,
+          "deduction_and_revision": "見出しは回復を否定するように読める。疲労で休日が消える状況に焦点を絞る。",
+          "status": "revise"
+        },
+        {
+          "id": 4,
+          "theme": "趣味を履歴書に変えなくていい",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "趣味の無目的性と仕事への偶発的な転用の緊張を、役立たなかった趣味の例で深める。",
+          "status": "revise"
+        },
+        {
+          "id": 5,
+          "theme": "家で身につく技術を軽く見るな",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "家庭の学びが職場で役立つ例を具体化。育児を業務扱いしない理由を情景から示す。",
+          "status": "revise"
+        },
+        {
+          "id": 6,
+          "theme": "職場で使える知識は職場の外にもある",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 80,
+          "deduction_and_revision": "行列の類似だけでは弱い。承認待ちの処理能力とボトルネックを例に発見を描く。",
+          "status": "revise"
+        },
+        {
+          "id": 7,
+          "theme": "帰宅後のメールに人生を売らない",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 83,
+          "deduction_and_revision": "一般的な通知管理に寄る。勤務外の自発的な好奇心と応答義務の違いを描く。",
+          "status": "revise"
+        },
+        {
+          "id": 8,
+          "theme": "名刺を置いた自分に何が残るか",
+          "scores": {
+            "originality": 15,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 79,
+          "deduction_and_revision": "肩書を外す話は定番。異動後も使える能力と社内固有の知識を具体的に対比。",
+          "status": "revise"
+        },
+        {
+          "id": 9,
+          "theme": "家族に仕事の愚痴を外注しない",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 81,
+          "deduction_and_revision": "愚痴を禁じる印象を弱め、聞く側の余裕と話す側の必要性が両立する会話にする。",
+          "status": "revise"
+        },
+        {
+          "id": 10,
+          "theme": "働く意味を一つに決めない",
+          "scores": {
+            "originality": 14,
+            "specificity": 11,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 8
+          },
+          "total": 78,
+          "deduction_and_revision": "一般論の域。収入・興味・家族の時間の重みが変わる二つの人生段階を描く。",
+          "status": "revise"
+        },
+        {
+          "id": 11,
+          "theme": "仕事の失敗を人格に持ち帰らない",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "企画の却下と本人の価値の区別は良いが定番。改善可能な失敗と環境要因の違いを描く。",
+          "status": "revise"
+        },
+        {
+          "id": 12,
+          "theme": "人生を豊かにするために仕事を変える",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "一章・最終項と主張が重複。通勤や担当変更で人生の配分を変える具体例に絞る。",
+          "status": "revise"
+        },
+        {
+          "id": 13,
+          "theme": "成果にならない会話にも価値がある",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 83,
+          "deduction_and_revision": "雑談の自由さを評価指標にして壊す逆説を深掘りする。",
+          "status": "revise"
+        },
+        {
+          "id": 14,
+          "theme": "自分の時間を何に使うかは自分で決める",
+          "scores": {
+            "originality": 17,
+            "specificity": 11,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "他人の時間の費用を具体化。家族との約束と自発的な熱中の調整例を描く。",
+          "status": "revise"
+        },
+        {
+          "id": 15,
+          "theme": "人生の主語を会社から自分へ戻す",
+          "scores": {
+            "originality": 18,
+            "specificity": 10,
+            "logic_evidence": 18,
+            "prose": 14,
+            "heading_ending": 10,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 88,
+          "deduction_and_revision": "締めは強いが既出の再要約が中心。冒頭の情景へ戻り、人生を統合する判断基準を残す。",
+          "status": "revise"
+        }
+      ],
+      "book_review": {
+        "scores": {
+          "concept": 17,
+          "coverage_depth": 12,
+          "variation": 12,
+          "voice": 15,
+          "completion_evidence": 8
+        },
+        "total": 64,
+        "deduction_and_revision": "題名と会社への境界線の反転は強い。ただし会社≠仕事という主張の反復が多く、私生活から仕事へ持ち込む発見や職種別の条件、人生段階別の議論が薄い。15/50項目。"
+      },
+      "major_issues": [],
+      "completion_status": "incomplete",
+      "independent_review": "pending",
+      "decision": "not_approved"
+    },
+    {
+      "id": "play-at-work",
+      "title": "仕事で遊ぶ",
+      "manuscript_path": "books/play-at-work.json",
+      "manuscript_version": "0.1.0",
+      "blob_sha": "f3a154bd3ab3817b5490aa768c164ae31309bf33",
+      "items_count": 15,
+      "target_items": 50,
+      "item_average": 83.6,
+      "item_min": 77,
+      "item_max": 87,
+      "items": [
+        {
+          "id": 1,
+          "theme": "真面目に遊ぶと仕事になる",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "難易度と裁量の関係は面白い。ゲームと義務労働の違いを具体場面で深掘り。",
+          "status": "revise"
+        },
+        {
+          "id": 2,
+          "theme": "面倒な作業をタイムアタックにする",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "速度と品質の二軸を測る実例を作る。単純な時間競争と改善実験の区別を強める。",
+          "status": "revise"
+        },
+        {
+          "id": 3,
+          "theme": "会議のラスボスは議題の不在",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "議題不在の会議は定番。参加者が同じ勝利条件を認識していない会話を追加する。",
+          "status": "revise"
+        },
+        {
+          "id": 4,
+          "theme": "自分の仕事にスコアボードを作る",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "指標の副作用を架空の件数・再問い合わせ率で可視化し、点数の設計を面白くする。",
+          "status": "revise"
+        },
+        {
+          "id": 5,
+          "theme": "退屈な仕事には縛りプレイを入れる",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "一枚制約で何を捨てるかが弱い。実際の要約例で難しさの種類が変わることを示す。",
+          "status": "revise"
+        },
+        {
+          "id": 6,
+          "theme": "誰も困らない場所で実験する",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "検証環境は常識。低コストの失敗と高コストの失敗を比較し、試行の範囲を具体化。",
+          "status": "revise"
+        },
+        {
+          "id": 7,
+          "theme": "仕事を自動化して次の問題を買う",
+          "scores": {
+            "originality": 18,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "自動化の利益配分が本質。次の問題を誰が選ぶかの交渉まで描く。サボる人1との重複に注意。",
+          "status": "revise"
+        },
+        {
+          "id": 8,
+          "theme": "裏技よりルールを理解する",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "不要な承認の実例を設定し、ルール変更とルール違反の違いを具体化。",
+          "status": "revise"
+        },
+        {
+          "id": 9,
+          "theme": "異分野のアイテムを持ち込む",
+          "scores": {
+            "originality": 14,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 77,
+          "deduction_and_revision": "物流と画面配置の接続が抽象的。共通制約と異なる評価基準を具体例で説明。",
+          "status": "revise"
+        },
+        {
+          "id": 10,
+          "theme": "一人で攻略できない敵は協力プレイ",
+          "scores": {
+            "originality": 14,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 80,
+          "deduction_and_revision": "協力の一般論に寄る。異なる専門家を組み合わせたときにだけ解ける問題を描く。",
+          "status": "revise"
+        },
+        {
+          "id": 11,
+          "theme": "バグ報告を宝箱にする",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "ソフトウェア以外の失敗報告にも通じる例を入れ、報告者が黙る誘因を掘る。",
+          "status": "revise"
+        },
+        {
+          "id": 12,
+          "theme": "好きな仕事だけ選ぶのは攻略ではない",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 82,
+          "deduction_and_revision": "必要業務を放棄しないという正論が中心。苦手な工程自体を攻略対象に変える例を入れる。",
+          "status": "revise"
+        },
+        {
+          "id": 13,
+          "theme": "全員を遊ばせようとしない",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 86,
+          "deduction_and_revision": "強制遊びの逆説は良い。任意参加と評価の連動を対比し、実際の制度例を架空で描く。",
+          "status": "revise"
+        },
+        {
+          "id": 14,
+          "theme": "課題が大きすぎるならクエストを分ける",
+          "scores": {
+            "originality": 13,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 8
+          },
+          "total": 77,
+          "deduction_and_revision": "タスク分割の一般論。依存関係や探索型課題の切り方を具体的にする。",
+          "status": "revise"
+        },
+        {
+          "id": 15,
+          "theme": "電源を切るまでが遊び",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 82,
+          "deduction_and_revision": "仕事と生活の本と重複。再開容易性を高める中断メモの例で独自性を作る。",
+          "status": "revise"
+        }
+      ],
+      "book_review": {
+        "scores": {
+          "concept": 17,
+          "coverage_depth": 12,
+          "variation": 11,
+          "voice": 14,
+          "completion_evidence": 8
+        },
+        "total": 62,
+        "deduction_and_revision": "ゲーム比喩で統一できているが、ほぼ全項目が同じ構文とオチで単調。技術職に偏り、接客・現場・事務・裁量の乏しい仕事の遊び方が不足。15/50項目。"
+      },
+      "major_issues": [],
+      "completion_status": "incomplete",
+      "independent_review": "pending",
+      "decision": "not_approved"
+    },
+    {
+      "id": "psychology-of-slacking",
+      "title": "サボる人の心理",
+      "manuscript_path": "books/psychology-of-slacking.json",
+      "manuscript_version": "0.1.0",
+      "blob_sha": "f6af5aa72ca7cb8ce4fad70d9a6188ded801e732",
+      "items_count": 15,
+      "target_items": 50,
+      "item_average": 82.9,
+      "item_min": 77,
+      "item_max": 88,
+      "items": [
+        {
+          "id": 1,
+          "theme": "早く終わらせると仕事が増える",
+          "scores": {
+            "originality": 18,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "早い人への追加負担は強い着眼点。配分の必要性とペナルティ化を比較し、改善利益の配分例を作る。",
+          "status": "revise"
+        },
+        {
+          "id": 2,
+          "theme": "忙しいふりが評価される職場",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 14,
+            "heading_ending": 10,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 88,
+          "deduction_and_revision": "結末は強い。忙しさの観測と実成果の不一致を二人の架空社員で具体化。",
+          "status": "revise"
+        },
+        {
+          "id": 3,
+          "theme": "明日やるのは今日の苦痛を消すため",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 15,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 83,
+          "deduction_and_revision": "先延ばしと短期の感情調整に関する心理学的主張は出典確認が必要。着手の障害別に対策を区別する。",
+          "status": "revise"
+        },
+        {
+          "id": 4,
+          "theme": "失敗したくない人は着手しない",
+          "scores": {
+            "originality": 17,
+            "specificity": 11,
+            "logic_evidence": 14,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 77,
+          "deduction_and_revision": "失敗回避と自己防衛的な先延ばしの関係は出典確認が必要。本人の動機を決めつけない比較例にする。",
+          "status": "revise"
+        },
+        {
+          "id": 5,
+          "theme": "責任者が多い仕事は誰の仕事でもない",
+          "scores": {
+            "originality": 16,
+            "specificity": 13,
+            "logic_evidence": 16,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 84,
+          "deduction_and_revision": "責任分散に関する根拠を確認し、複数担当が有効なケースと役割不明のケースを対照。",
+          "status": "revise"
+        },
+        {
+          "id": 6,
+          "theme": "不公平を見た人は努力を引き算する",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 15,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 81,
+          "deduction_and_revision": "公平感と努力の関係の出典確認。実際の不公平と本人の認識を区別する。",
+          "status": "revise"
+        },
+        {
+          "id": 7,
+          "theme": "指示待ちが安全な組織",
+          "scores": {
+            "originality": 18,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 88,
+          "deduction_and_revision": "組織の言葉と罰の矛盾が良い。具体的な提案と上司の反応を会話にする。",
+          "status": "revise"
+        },
+        {
+          "id": 8,
+          "theme": "仕事の意味が見えないと手が止まる",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 16,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 8
+          },
+          "total": 81,
+          "deduction_and_revision": "目的不明と意欲低下の因果は条件付きにし、利用者がいても嫌がる作業を反例に置く。",
+          "status": "revise"
+        },
+        {
+          "id": 9,
+          "theme": "得意な雑務に逃げ込む",
+          "scores": {
+            "originality": 17,
+            "specificity": 13,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 9,
+            "reader_value": 9
+          },
+          "total": 87,
+          "deduction_and_revision": "サボりの作業着という比喩は強い。緊急雑務が正当に優先される条件を対照する。",
+          "status": "revise"
+        },
+        {
+          "id": 10,
+          "theme": "疲れている人を怠け者と呼ぶ前に",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 16,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 9
+          },
+          "total": 78,
+          "deduction_and_revision": "機械と電池の比喩が人間の健康を単純化。観察可能な困難と健康上の推測を明確に分ける。",
+          "status": "revise"
+        },
+        {
+          "id": 11,
+          "theme": "監視を増やすと監視対策が増える",
+          "scores": {
+            "originality": 17,
+            "specificity": 12,
+            "logic_evidence": 17,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 8,
+            "reader_value": 9
+          },
+          "total": 85,
+          "deduction_and_revision": "測定指標への適応は興味深いが定番。監視が有効な目的と不適切な代理指標を比較する。",
+          "status": "revise"
+        },
+        {
+          "id": 12,
+          "theme": "任せることと押しつけること",
+          "scores": {
+            "originality": 15,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 8
+          },
+          "total": 81,
+          "deduction_and_revision": "仕事編10と重複。管理職自身が難しい判断を避けるときの責任移転に絞る。",
+          "status": "revise"
+        },
+        {
+          "id": 13,
+          "theme": "叱る前に期待値を合わせる",
+          "scores": {
+            "originality": 14,
+            "specificity": 13,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 9,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 83,
+          "deduction_and_revision": "期待の不一致は怠慢に見える理由だが定番。二人の解釈がズレる依頼文を具体化。",
+          "status": "revise"
+        },
+        {
+          "id": 14,
+          "theme": "サボれる仕組みと休める仕組み",
+          "scores": {
+            "originality": 16,
+            "specificity": 12,
+            "logic_evidence": 18,
+            "prose": 13,
+            "heading_ending": 8,
+            "humor_surprise": 7,
+            "reader_value": 9
+          },
+          "total": 83,
+          "deduction_and_revision": "休息と責任回避の区別を、合意した分担・引継ぎの有無で検証する例にする。",
+          "status": "revise"
+        },
+        {
+          "id": 15,
+          "theme": "怠け者探しより原因探し",
+          "scores": {
+            "originality": 15,
+            "specificity": 11,
+            "logic_evidence": 17,
+            "prose": 12,
+            "heading_ending": 8,
+            "humor_surprise": 6,
+            "reader_value": 9
+          },
+          "total": 78,
+          "deduction_and_revision": "最終項が対策の総論に終わる。四つの原因で同じ遅延が起きる診断例を作り、次の判断に結びつける。",
+          "status": "revise"
+        }
+      ],
+      "book_review": {
+        "scores": {
+          "concept": 17,
+          "coverage_depth": 12,
+          "variation": 13,
+          "voice": 15,
+          "completion_evidence": 8
+        },
+        "total": 65,
+        "deduction_and_revision": "制度・不安・疲労を区別する方向は良いが、心理的メカニズムの根拠確認が不足。章の分類も1章に先延ばしと不安が混在。意図的な責任回避、合理的休息、管理側のサボりを比較する余地がある。15/50項目。"
+      },
+      "major_issues": [
+        "心理学的な経験則・機序の出典未確認。該当項目は根拠確認または仮説として再構成するまで不合格。"
+      ],
+      "completion_status": "incomplete",
+      "independent_review": "pending",
+      "decision": "not_approved"
+    }
+  ]
+}
