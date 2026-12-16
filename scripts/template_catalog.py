@@ -59,6 +59,8 @@ def validate_book(book, registry):
 def read_books(registry):
     for path in sorted((ROOT / "books").glob("*.json"), key=lambda p: (p.stem != "dx-three-levels", p.name)):
         book = json.loads(path.read_text(encoding="utf-8"))
+        if book.get("schema_version") == 1 and not book.get("id"):
+            book["id"] = path.stem
         if path.stem != book.get("id"):
             raise ValueError(f"Filename and ID disagree: {path.name}")
         yield book, validate_book(book, registry)
