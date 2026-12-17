@@ -22,7 +22,7 @@ def selected(a):
         if not (outdir(a.out)/'records').is_dir():return allpaths
         ref=subprocess.check_output(['git','rev-parse','--verify',a.base+'^{commit}'],cwd=ROOT,text=True).strip()
         changed=subprocess.check_output(['git','diff','--name-only','-z',ref,'HEAD'],cwd=ROOT).decode().split('\0')
-        if any(s.startswith(('scripts/press/','schemas/','web/')) or s in ('requirements-press.txt','scripts/publish.py') for s in changed):return allpaths
+        if any(s.startswith(('scripts/press/','templates/print_v4/','schemas/','web/')) or s in ('requirements-press.txt','scripts/publish.py') for s in changed):return allpaths
         candidates=set(changed);return [p for p in allpaths if p.relative_to(ROOT).as_posix() in candidates]
     return allpaths
 def main():

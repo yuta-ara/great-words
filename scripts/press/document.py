@@ -2,7 +2,7 @@
 from .legacy import convert
 from .discover import pointer
 def document(b):
-    legacy=b['schema_version']!=3
+    legacy=b['schema_version']<3
     b,ledger=convert(b) if legacy else (b,None)
     meta={k:v for k,v in b.items() if k not in ('chapters','sources')}
     sources=b.get('sources',[]); numbers={s['id']:i+1 for i,s in enumerate(sources)}
@@ -31,7 +31,7 @@ def document(b):
                 for sid in refs:references[sid].append(ra)
     if 'as_of' in b:add('as_of','資料','/as_of',text=b['as_of'])
     for i,s in enumerate(sources): add('source','資料',pointer('sources',i),'src-'+s['id'],value=s)
-    return {'book_id':b['id'],'meta':meta,'toc':toc,'ordered_nodes':nodes,'sources':sources,'numbers':numbers,'references':references,'legacy':ledger}
+    return {'source_book':b,'book_id':b['id'],'meta':meta,'toc':toc,'ordered_nodes':nodes,'sources':sources,'numbers':numbers,'references':references,'legacy':ledger}
 def body_characters(doc):
     texts=[]
     for n in doc['ordered_nodes']:

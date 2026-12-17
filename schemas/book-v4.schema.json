@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "^(?!.*[\\x00-\\x1f\\x7f])(?=.*\\S).+$",
+      "maxLength": 8000
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "block": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "p"
+              ]
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "role": {
+              "enum": [
+                "punchline",
+                "emphasis"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "speech"
+              ]
+            },
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "speaker": {
+              "$ref": "#/$defs/text"
+            },
+            "role": {
+              "enum": [
+                "punchline",
+                "emphasis"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "text",
+            "speaker"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "table"
+              ]
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 2,
+              "maxItems": 6
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "minItems": 2,
+                "maxItems": 6
+              },
+              "minItems": 1
+            },
+            "caption": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "type",
+            "headers",
+            "rows",
+            "caption"
+          ]
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "template": {
+          "enum": [
+            "qa",
+            "reversal",
+            "rank",
+            "satire",
+            "story",
+            "compare",
+            "visual",
+            "essay"
+          ]
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 1
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": [
+                "reveal",
+                "spread",
+                "single",
+                "flow"
+              ]
+            },
+            "cut": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "part_titles": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "blocks"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 4
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "language": {
+      "const": "ja"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "subtitle": {
+      "$ref": "#/$defs/text"
+    },
+    "category": {
+      "$ref": "#/$defs/text"
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "author": {
+      "$ref": "#/$defs/text"
+    },
+    "template": {
+      "enum": [
+        "qa",
+        "reversal",
+        "rank",
+        "satire",
+        "story",
+        "compare",
+        "visual",
+        "essay"
+      ]
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "palette": {
+          "enum": [
+            "paper",
+            "ink",
+            "red"
+          ]
+        },
+        "breaks": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": []
+    },
+    "front": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preface": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "minItems": 1
+            },
+            "cut": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "title",
+            "blocks"
+          ]
+        }
+      },
+      "required": [
+        "preface"
+      ]
+    },
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "lead": {
+            "$ref": "#/$defs/text"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/item"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "items"
+        ]
+      },
+      "minItems": 1
+    },
+    "back": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "afterword": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "blocks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/block"
+              },
+              "minItems": 1
+            },
+            "cut": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "title",
+            "blocks"
+          ]
+        },
+        "blurb": {
+          "$ref": "#/$defs/text"
+        },
+        "colophon": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "label",
+              "text"
+            ]
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "afterword",
+        "colophon"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "version",
+    "language",
+    "author",
+    "category",
+    "front",
+    "chapters",
+    "back"
+  ]
+}

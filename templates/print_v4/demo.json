@@ -1,0 +1,61 @@
+{
+  "schema_version": 4,
+  "id": "demo",
+  "title": "会議のあとで",
+  "version": "1.0.0",
+  "category": "随筆",
+  "language": "ja",
+  "author": "荒木書店",
+  "template": "qa",
+  "front": {
+    "preface": {
+      "title": "十一時五十九分",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "議長が時計を見た。"
+        }
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "id": "c1",
+      "title": "月曜日",
+      "items": [
+        {
+          "id": "i1",
+          "title": "満場一致",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "誰も手を挙げなかった。"
+            },
+            {
+              "type": "p",
+              "text": "エレベーターの中は、反対派でぎっしりだった。",
+              "role": "punchline"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "back": {
+    "afterword": {
+      "title": "火曜日",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "弁当を持って、会議に行った。"
+        }
+      ]
+    },
+    "colophon": [
+      {
+        "label": "発行",
+        "text": "荒木書店"
+      }
+    ]
+  }
+}

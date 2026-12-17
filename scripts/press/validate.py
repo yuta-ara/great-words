@@ -30,6 +30,10 @@ def asset(a,path,root):
             im.verify()
     except (OSError,ValueError): fail('ASSET_FORMAT',path)
 def validate(book,root=ROOT):
+    if book['schema_version']==4:
+        from .fixed import prepare
+        prepare(book)
+        return
     if book['schema_version']!=3:
         from .legacy import convert
         convert(book)

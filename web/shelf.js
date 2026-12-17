@@ -48,6 +48,19 @@ async function open(row,push){
   if(push){storedScroll=window.scrollY;history.pushState({book:row.id},'', '?book='+encodeURIComponent(row.id))}
   const anchor=location.hash;$('#reading').hidden=false;$('#shelf').hidden=true;
   const url=new URL(row.html,root);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))throw Error('不正な参照');
+  let media=$('#formats');
+  if(!media){
+    media=document.createElement('div');media.id='formats';
+    $('#reading').prepend(media);media.append($('#back'))
+  }
+  media.querySelectorAll('a').forEach(x=>x.remove());
+  for(const k of ['pdf','epub']){
+    if(!row[k])continue;
+    const f=new URL(row[k],root);
+    if(f.origin!==root.origin||!f.pathname.startsWith(root.pathname))continue;
+    const link=document.createElement('a');link.textContent=k.toUpperCase();
+    link.download=row.id+'.'+k;link.href=f;media.append(link)
+  }
   url.hash=anchor;$('#book').src=url;$('#book').title=row.title
 }
 function showShelf(){ $('#reading').hidden=true;$('#shelf').hidden=false;$('#book').removeAttribute('src');requestAnimationFrame(()=>scrollTo(0,storedScroll)) }
@@ -64,3 +77,14 @@ $('#search').onsubmit=async e=>{
 };
 $('#reset').onclick=()=>{if(loading)return;$('#query').value='';search=null;shard=0;resetCards();more().catch(fail)};
 (async()=>{try{current=await read('current.json');manifest=await read(current.manifest,current.sha256);if(manifest.schema!==1||manifest.shards.some(s=>s.count>100)||manifest.shards.reduce((n,s)=>n+s.count,0)!==manifest.total)throw Error('書棚データが不正です');await more();await route()}catch(e){fail(e)}})();
+
+// The private drop-folder server swaps current.json only after all checks pass.
+if(location.hostname==='127.0.0.1'){
+  setInterval(async()=>{
+    if(document.hidden||loading||!current||!$('#reading').hidden||$('#query').value)return;
+    try{
+      const latest=await read('current.json');
+      if(latest.release!==current.release && $('#reading').hidden)location.reload()
+    }catch{/* Keep the last good view while the server restarts. */}
+  },4000);
+}

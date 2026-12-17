@@ -6,3 +6,4 @@ Pillow==13.0.0
 regex==2026.5.9
 cryptography==50.0.0
 epubcheck==5.4.0
+-r templates/print_v4/requirements.txt

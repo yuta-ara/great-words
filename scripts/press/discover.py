@@ -32,9 +32,9 @@ def read(path):
     raw=path.read_bytes(); book=strict(raw)
     if not isinstance(book,dict): raise PressError('TYPE')
     sv=book.get('schema_version')
-    if type(sv) is not int or sv not in (1,2,3): raise PressError('UNKNOWN_VERSION','/schema_version')
+    if type(sv) is not int or sv not in (1,2,3,4): raise PressError('UNKNOWN_VERSION','/schema_version')
     if sv==1 and not book.get('id'): book['id']=path.stem
-    if sv!=3 and path.parent.resolve()==(ROOT/'books').resolve():
+    if sv<3 and path.parent.resolve()==(ROOT/'books').resolve():
         raise PressError('NEW_LEGACY_FORBIDDEN','/schema_version')
     if book.get('id')!=path.stem or not ID.fullmatch(path.stem): raise PressError('ID_FILENAME','/id')
     return book,raw

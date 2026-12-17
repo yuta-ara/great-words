@@ -19,8 +19,10 @@ def key_for(doc,raw):
     assets=set()
     for n in doc['ordered_nodes']:
         if n['kind']=='block' and n['value']['type']=='figure':assets.add(n['value']['asset']['sha256'])
-    if 'art' in doc['meta']['cover']:assets.add(doc['meta']['cover']['art']['sha256'])
+    if 'art' in doc['meta'].get('cover',{}):assets.add(doc['meta']['cover']['art']['sha256'])
     code_paths=sorted((ROOT/'scripts/press').glob('*.py'))+[ROOT/'schemas/book-v3.schema.json',ROOT/'scripts/publish.py']
+    if doc['meta']['schema_version']==4:
+        code_paths+=sorted(p for p in (ROOT/'templates/print_v4').iterdir() if p.suffix in ('.py','.html','.txt'))+[ROOT/'schemas/book-v4.schema.json']
     code_hash=sha(compact([[p.relative_to(ROOT).as_posix(),sha(p.read_bytes())] for p in code_paths]))
     css_hash=sha(compact([sha((ROOT/'web'/f).read_bytes()) for f in ('reader.css','print.css','reader.js')]))
     fonts=sorted({font_file(f'Noto {s} CJK JP:style={w}')[0] for s in ('Sans','Serif') for w in ('Regular','Bold')})
@@ -39,7 +41,23 @@ def check_href(root,available,external=False):
         if '#' in href:
             path,anchor=href.split('#',1)
             if path not in available or anchor not in available[path]:raise PressError('BROKEN_LINK',detail=href,exit_code=4)
+def check_epub(dest,epubcheck):
+    if epubcheck:
+        try:
+            import epubcheck as package
+            jar=Path(package.__file__).parent/'epubcheck.jar'
+            cmd=['java','-jar',str(jar)] if jar.is_file() and shutil.which('java') else None
+        except ImportError:cmd=None
+        if not cmd and shutil.which('epubcheck'):cmd=['epubcheck']
+        if not cmd:raise PressError('EPUBCHECK_UNAVAILABLE',exit_code=4)
+        r=subprocess.run([*cmd,str(dest/'book.epub')],capture_output=True,text=True)
+        if r.returncode or re.search(r'WARNING\(',r.stdout+r.stderr) or not re.search(r'0 fatals / 0 errors / 0 warnings',r.stdout+r.stderr):raise PressError('EPUBCHECK',detail='nonzero or warning',exit_code=4)
 def verify_object(doc,dest,epubcheck=False):
+    if doc['meta']['schema_version']==4:
+        from .fixed import job
+        checks=job('verify.py',doc['source_book'],dest)
+        check_epub(dest,epubcheck)
+        return dict(checks,epubcheck=epubcheck)
     expected=expected_values(doc);html=parse_html_file(dest/'book.html')
     if value_list(html)!=expected:raise PressError('HTML_CONTENT',exit_code=4)
     check_href(html,{'':{el.get('id') for el in html.iter() if el.get('id')}})
@@ -57,16 +75,7 @@ def verify_object(doc,dest,epubcheck=False):
         available={p:{x.get('id') for x in tree.iter() if x.get('id')} for p,tree in trees.items()}
         for p,tree in trees.items():check_href(tree,dict(available,**{'':available[p]}))
     if actual!=expected:raise PressError('EPUB_CONTENT',exit_code=4)
-    if epubcheck:
-        try:
-            import epubcheck as package
-            jar=Path(package.__file__).parent/'epubcheck.jar'
-            cmd=['java','-jar',str(jar)] if jar.is_file() and shutil.which('java') else None
-        except ImportError:cmd=None
-        if not cmd and shutil.which('epubcheck'):cmd=['epubcheck']
-        if not cmd:raise PressError('EPUBCHECK_UNAVAILABLE',exit_code=4)
-        r=subprocess.run([*cmd,str(dest/'book.epub')],capture_output=True,text=True)
-        if r.returncode or re.search(r'WARNING\(',r.stdout+r.stderr) or not re.search(r'0 fatals / 0 errors / 0 warnings',r.stdout+r.stderr):raise PressError('EPUBCHECK',detail='nonzero or warning',exit_code=4)
+    check_epub(dest,epubcheck)
     from pypdf import PdfReader
     reader=PdfReader(dest/'book.pdf');
     def body(p):
@@ -96,10 +105,15 @@ def build_one(path,out,epubcheck=False):
     if tmp.exists():shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
     try:
-        make_cover(doc['meta'],tmp)
-        (tmp/'book.html').write_text(full(doc,tmp),encoding='utf-8')
-        make_epub(doc,tmp)
-        make_pdf(doc,tmp,ROOT)
+        if b['schema_version']==4:
+            from .fixed import job
+            report=job('layout.py',b,tmp)
+            write_json(out/'layout'/bid/(key+'.json'),report)
+        else:
+            make_cover(doc['meta'],tmp)
+            (tmp/'book.html').write_text(full(doc,tmp),encoding='utf-8')
+            make_epub(doc,tmp)
+            make_pdf(doc,tmp,ROOT)
         checks=verify_object(doc,tmp,epubcheck)
         output_hashes={f:sha((tmp/f).read_bytes()) for f in FILES}
         if dest.exists():
