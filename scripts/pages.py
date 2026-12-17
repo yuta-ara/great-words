@@ -68,7 +68,7 @@ def inspect(out, site, root=ROOT, expected_ids=None):
     return tag, records
 
 def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
-    # No public changes before the full batch has passed independent signed review.
+    # Check all edition invariants before installing signed or owner-authorized media.
     _, old = catalogue(root)
     require(set(old) <= {r['id'] for r in records}, 'REMOVAL_HELD')
     for r in records:
@@ -79,7 +79,7 @@ def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
             if prev['version']==r['version'] and prev['key']!=r['key']:
                 # A partially transferred edition may be repaired after signed review.
                 old_folder=root/'objects'/bid/prev['key']
-                require(not all((old_folder/f).is_file() for f in FILES), 'VERSION_CONFLICT '+bid)
+                require(not owner and not all((old_folder/f).is_file() for f in FILES), 'VERSION_CONFLICT '+bid)
         if not owner:
             approval(r,ledger,key)
     for r in records:
@@ -102,7 +102,10 @@ def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
         if not dst.exists():
             shutil.copyfile(source,dst)
         checked(root,relative,sha(source.read_bytes()))
-    shutil.copyfile(site/'current.json',root/'current.json')
+    tmp = root/'current.json.tmp'
+    require(not tmp.exists() and not tmp.is_symlink(), 'UNSAFE_POINTER')
+    shutil.copyfile(site/'current.json', tmp)
+    os.replace(tmp, root/'current.json')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
