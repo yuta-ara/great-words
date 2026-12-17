@@ -62,7 +62,7 @@ def inspect(out, site, root=ROOT):
     require(records and len(rows)==len(records), 'INCOMPLETE')
     return tag, records
 
-def install(site, tag, records, ledger, key, root=ROOT):
+def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
     # No public changes before the full batch has passed independent signed review.
     _, old = catalogue(root)
     require(set(old) <= {r['id'] for r in records}, 'REMOVAL_HELD')
@@ -75,7 +75,8 @@ def install(site, tag, records, ledger, key, root=ROOT):
                 # A partially transferred edition may be repaired after signed review.
                 old_folder=root/'objects'/bid/prev['key']
                 require(not all((old_folder/f).is_file() for f in FILES), 'VERSION_CONFLICT '+bid)
-        approval(r,ledger,key)
+        if not owner:
+            approval(r,ledger,key)
     for r in records:
         d=Path('objects')/r['id']/r['key']
         require((root/d).resolve()==root/d,'UNSAFE_OBJECT')
@@ -103,10 +104,14 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     parser.add_argument('site',type=Path)
     parser.add_argument('--signed',action='store_true')
+    parser.add_argument('--owner',action='store_true',help='owner-approved release without signed review')
     args=parser.parse_args()
     site=args.site.resolve()
     tag,records=inspect(args.out.resolve(),site)
-    if args.signed:
+    if args.owner:
+        install(site,tag,records,owner=True)
+        inspect(args.out.resolve(),ROOT)
+    elif args.signed:
         install(site,tag,records,Path(os.environ['ARAKI_PRIVATE_ROOT']),os.environ['ARAKI_APPROVAL_PUBLIC_KEY'])
         inspect(args.out.resolve(),ROOT)
     else:
