@@ -6,6 +6,7 @@ on:
       - 'scripts/press/**'
       - 'templates/print_v4/**'
       - 'scripts/watch.py'
+      - 'scripts/pages.py'
       - 'scripts/publish.py'
       - 'schemas/**'
       - 'web/**'
@@ -25,6 +26,7 @@ on:
       - 'scripts/press/**'
       - 'templates/print_v4/**'
       - 'scripts/watch.py'
+      - 'scripts/pages.py'
       - 'scripts/publish.py'
       - 'schemas/**'
       - 'web/**'
@@ -46,11 +48,12 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -82,8 +85,63 @@ jobs:
           PYTHONPATH=scripts python -c 'from press.preview import preview;from pathlib import Path;import os; p=Path(os.environ["RUNNER_TEMP"]);preview(p/"press-out",p/"press-site")'
           python tests/press/browser_smoke.py "$RUNNER_TEMP/press-site"
           python tests/press/browser_smoke.py --fixtures
+          python scripts/pages.py "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
+      - name: Determine whether this is an eligible JSON delivery
+        id: delivery
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          BASE: ${{ github.event.before }}
+          ENABLED: ${{ vars.ARAKI_AUTO_RELEASE }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            git diff --name-only "$BASE" "$GITHUB_SHA" -- books/ > "$RUNNER_TEMP/changed-books"
+            grep -Eq '^books/[a-z0-9-]+\.json$' "$RUNNER_TEMP/changed-books" || exit 0
+          fi
+          if [[ "$ENABLED" != signed ]]; then
+            echo '自動公開は無効です。確認用の組版のみ完了し、公開棚は変更しません。' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo 'signed=yes' >> "$GITHUB_OUTPUT"
+      - name: Read independent approvals from private ledger
+        if: steps.delivery.outputs.signed == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.ARAKI_LEDGER_READ_TOKEN }}
+          LEDGER: ${{ vars.ARAKI_LEDGER_REPOSITORY }}
+        run: |
+          test -n "$GH_TOKEN"
+          [[ "$LEDGER" =~ ^[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+$ ]]
+          test "$(gh repo view "$LEDGER" --json isPrivate --jq .isPrivate)" = true
+          gh auth setup-git
+          gh repo clone "$LEDGER" "$RUNNER_TEMP/press-private" -- --depth=1
+      - name: Stage signed books and check final shelf before any push
+        if: steps.delivery.outputs.signed == 'yes'
+        env:
+          ARAKI_APPROVAL_PUBLIC_KEY: ${{ vars.ARAKI_APPROVAL_PUBLIC_KEY }}
+          ARAKI_PRIVATE_ROOT: ${{ runner.temp }}/press-private
+        run: |
+          python scripts/pages.py "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site" --signed
           python tests/press/browser_smoke.py .
+          git add -- objects/ releases/ current.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Publish verified JSON editions and shelf together'
+          fi
+      - name: Fast-forward main once with all files
+        if: steps.delivery.outputs.signed == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.ARAKI_PAGES_PUSH_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN"
+          if [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]; then
+            echo '同じ版が反映済みです。' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main
+          echo "公開用コミット $(git rev-parse HEAD) を送信。Pages配備は別途確認。" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check existing public shelf independently
+        if: steps.delivery.outputs.signed != 'yes'
+        run: python tests/press/browser_smoke.py .
       - name: Remove temporary output
         if: always()
-        run: rm -rf "$RUNNER_TEMP/fixed" "$RUNNER_TEMP/fixed-plan.json" "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
+        run: rm -rf "$RUNNER_TEMP/press-private" "$RUNNER_TEMP/fixed" "$RUNNER_TEMP/fixed-plan.json" "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
 # No saved Actions artifacts or unreviewed publication.

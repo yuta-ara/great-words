@@ -27,6 +27,12 @@ def score_review(review,record,authors):
         from .history import review_result
         total=review_result(target)['score']
         if total!=100 or target.get('score')!=total:denied('REVIEW_SCORE')
+def volume_ok(record):
+    # Fixed v4 verifies two integral cover pages. Older editions omit them.
+    checks=record['checks']
+    upper=222 if checks.get('phone_pages',0)>0 else 220
+    return 40000<=record['body_characters']<=70000 and 180<=checks['pdf_pages']<=upper
+
 def approval(record,private,key):
     p=private/'approvals'/record['id']/(record['input_sha256']+'.json')
     if not p.exists():denied('APPROVAL_MISSING')
@@ -40,7 +46,7 @@ def approval(record,private,key):
     if not isinstance(reviews,list) or len(reviews)!=2:denied('TWO_REVIEWS')
     for r in reviews:score_review(r,record,authors)
     if {r['role'] for r in reviews}!={'A','B'} or len({r['reviewer'] for r in reviews})!=2 or len({r['run'] for r in reviews})!=2:denied('INDEPENDENCE')
-    if not 40000<=record['body_characters']<=70000 or not 180<=record['checks']['pdf_pages']<=220:denied('VOLUME')
+    if not volume_ok(record):denied('VOLUME')
     if data.get('facts_verified') is not True or data.get('asset_rights_verified') is not True:denied('FACTS_RIGHTS')
     if data.get('output_hashes')!=record['output_hashes'] or data.get('pdf_visual_review') is not True or data.get('cover_visual_review') is not True:denied('MEDIA_REVIEW')
     stamp=data.get('first_approved_at','')

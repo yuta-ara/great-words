@@ -1,0 +1,117 @@
+"""Validate the complete staged shelf, then optionally install signed media in one Git tree."""
+import argparse
+import os
+import re
+import shutil
+from pathlib import Path
+from press.build import FILES
+from press.discover import ROOT, PressError, paths, read, sha, strict
+from press.quality import approval
+from press.release import version
+
+def require(ok, reason):
+    if not ok:
+        raise PressError(reason, exit_code=4)
+
+def checked(root, relative, digest=None):
+    path = root / relative
+    require(path.is_relative_to(root) and path.resolve() == path and path.is_file()
+            and path.stat().st_size > 0, 'MISSING_OR_UNSAFE ' + str(relative))
+    raw = path.read_bytes()
+    require(not digest or sha(raw) == digest, 'HASH ' + str(relative))
+    return raw
+
+def catalogue(root):
+    current = strict(checked(root, 'current.json'))
+    tag = current['release']
+    require(re.fullmatch('[0-9a-f]{64}', tag) and current['manifest'] == f'releases/{tag}/manifest.json', 'MANIFEST_PATH')
+    manifest = strict(checked(root, current['manifest'], current['sha256']))
+    rows = {}
+    for shard in manifest['shards']:
+        items = strict(checked(root, shard['path'], shard['sha256']))
+        require(len(items) == shard['count'], 'SHARD')
+        for row in items:
+            bid = row['id']
+            require(bid not in rows, 'DUPLICATE')
+            bucket = sha(bid.encode())[:2]
+            detail = strict(checked(root, f'releases/{tag}/detail/{bucket}.json'))
+            require(detail.get(bid) == row, 'DETAIL ' + bid)
+            rows[bid] = row
+    require(len(rows) == manifest['total'], 'COUNT')
+    return tag, rows
+
+def inspect(out, site, root=ROOT):
+    tag, rows = catalogue(site)
+    records = []
+    for path in paths(root):
+        book, raw = read(path)
+        bid = path.stem
+        record = strict(checked(out, 'records/'+bid+'.json'))
+        require(record['id'] == bid and sha(raw) == record['input_sha256']
+                and record['version'] == book['version'] and record['row']['title'] == book['title']
+                and record['checks']['epubcheck'] is True and not record['legacy'], 'STALE '+bid)
+        row = rows.get(bid)
+        require(row == record['row'] and re.fullmatch('[0-9a-f]{64}', record['key']), 'RECORD '+bid)
+        prefix = 'objects/'+bid+'/'+record['key']+'/'
+        for name in FILES:
+            field = {'book.pdf':'pdf','book.epub':'epub','book.html':'html','thumb.jpg':'thumb'}.get(name)
+            if field:
+                require(row[field] == prefix+name, 'PATH '+bid)
+            checked(site, prefix+name, record['output_hashes'][name])
+        records.append(record)
+    require(records and len(rows)==len(records), 'INCOMPLETE')
+    return tag, records
+
+def install(site, tag, records, ledger, key, root=ROOT):
+    # No public changes before the full batch has passed independent signed review.
+    _, old = catalogue(root)
+    require(set(old) <= {r['id'] for r in records}, 'REMOVAL_HELD')
+    for r in records:
+        bid=r['id']
+        if bid in old:
+            prev=old[bid]
+            require(prev['title']==r['row']['title'] and version(prev['version'])<=version(r['version']), 'EDITION '+bid)
+            if prev['version']==r['version'] and prev['key']!=r['key']:
+                # A partially transferred edition may be repaired after signed review.
+                old_folder=root/'objects'/bid/prev['key']
+                require(not all((old_folder/f).is_file() for f in FILES), 'VERSION_CONFLICT '+bid)
+        approval(r,ledger,key)
+    for r in records:
+        d=Path('objects')/r['id']/r['key']
+        require((root/d).resolve()==root/d,'UNSAFE_OBJECT')
+        (root/d).mkdir(parents=True,exist_ok=True)
+        for name in FILES:
+            target=root/d/name
+            if not target.exists():
+                require(not target.is_symlink(),'UNSAFE_FILE')
+                shutil.copyfile(site/d/name,target)
+            checked(root,d/name,r['output_hashes'][name])
+    folder=Path('releases')/tag
+    require((root/folder).resolve()==root/folder,'UNSAFE_RELEASE')
+    for source in (site/folder).rglob('*.json'):
+        relative=source.relative_to(site)
+        dst=root/relative
+        require(dst.resolve()==dst,'UNSAFE_RELEASE')
+        dst.parent.mkdir(parents=True,exist_ok=True)
+        if not dst.exists():
+            shutil.copyfile(source,dst)
+        checked(root,relative,sha(source.read_bytes()))
+    shutil.copyfile(site/'current.json',root/'current.json')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('out',type=Path)
+    parser.add_argument('site',type=Path)
+    parser.add_argument('--signed',action='store_true')
+    args=parser.parse_args()
+    site=args.site.resolve()
+    tag,records=inspect(args.out.resolve(),site)
+    if args.signed:
+        install(site,tag,records,Path(os.environ['ARAKI_PRIVATE_ROOT']),os.environ['ARAKI_APPROVAL_PUBLIC_KEY'])
+        inspect(args.out.resolve(),ROOT)
+    else:
+        with open(os.environ.get('GITHUB_STEP_SUMMARY',os.devnull),'a') as f:
+            print('### 組版・媒体照合済み（公開前）',file=f)
+            for r in records:
+                print('-',r['id'],r['version'],r['checks']['pdf_pages'],'頁',file=f)
+    print('checked',len(records),'books, release',tag)
