@@ -24,6 +24,11 @@ def run(site):
                 assert page.locator('#cards a').count()==min(100,count)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 if count:
+                    # Regression: close immediately after iframe navigation, without advancing.
+                    card=page.locator('#cards a').first;card.click()
+                    frame=page.frame_locator('iframe');frame.locator('#reader-controls').wait_for()
+                    page.locator('#back').click();page.wait_for_selector('#cards a')
+                    assert page.url==url and page.locator('#reading').is_hidden()
                     card=page.locator('#cards a').first;card.click()
                     frame=page.frame_locator('iframe');frame.locator('#reader-controls').wait_for()
                     next_=frame.get_by_role('button',name='次へ')

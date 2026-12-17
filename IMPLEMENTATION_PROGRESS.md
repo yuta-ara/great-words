@@ -46,3 +46,5 @@
 - PR #3 をmainへ統合。旧棚は6冊の縮小表紙だけで本文・EPUB・PDFが欠落していた。限定ワークフローの検証、組版、EPUBCheck、ローカル試読棚、実配布ツリーの全14冊ブラウザ試験は成功。原稿変更なし。
 - [公開ワークフロー](https://github.com/yuta-ara/great-words/actions/runs/50058212698) 成功。公開コミット `9167b8bf30c62ef0bb6ce8a40980c1fd1ce6c338`、リリース `5cc0e42eca72d7e408fcab70ba33f374b4cbe0582d7155ff13b47b7b4a25b65a`。14冊すべてのHTML・EPUB・PDF・表紙・縮小表紙のGit上の存在と非ゼロサイズを照合。objects全体約149.7MB（過去の部分転送物含む）。
 - GitHub Pages の [デプロイ](https://github.com/yuta-ara/great-words/actions/runs/50059317065) は公開コミットから別途発火。サイト https://yuta-ara.github.io/great-words/ の配信確認を行う。
+
+- 公開後、[Pagesデプロイ](https://github.com/yuta-ara/great-words/actions/runs/50059495212) 成功。公開サイトの本棚に14冊、代表書籍の本文・頁送り・PDF/EPUBリンクが表示された。別書籍で読書開始直後の「本棚に戻る」がiframeの履歴のみを戻してしまう場合を実機再現したため、棚への直接復帰と非表示中の古い位置通知の無視に修正。即時の戻る操作をブラウザ回帰試験に追加。本文・媒体・currentは不変。
