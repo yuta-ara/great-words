@@ -39,3 +39,10 @@
 - [GitHub Pagesデプロイ](https://github.com/yuta-ara/great-words/actions/runs/49922850737) 成功。実公開URL https://yuta-ara.github.io/great-words/ を実ブラウザで再読込し、新本棚と「現在公開中の書籍はありません。」を確認した。
 - [初回v3 main CI](https://github.com/yuta-ara/great-words/actions/runs/49920945596) 成功。[取り下げ後main CI](https://github.com/yuta-ara/great-words/actions/runs/49922853613) は確認時に実行中。未検証項目は完了扱いしない。
 - 新刊の生成・検証はbooksへの追加でCIが検出する。新刊の本番自動刊行は署名済みの独立承認、非公開管理領域、外部配信先の初期設定と実接続が未完。公開済みの空棚と区別する。
+
+## 2026-12-17 オーナー承認による14冊の媒体復旧・公開
+
+- 対象は原稿ツリー `e730da079a16aeceaa05a11f0c25252fd401cb20` の14冊のみ。所有者から全14冊のオーナー承認を明示取得。独立審査は未確認（承認票の偽造なし）、通常の署名付き公開条件は不変。
+- PR #3 をmainへ統合。旧棚は6冊の縮小表紙だけで本文・EPUB・PDFが欠落していた。限定ワークフローの検証、組版、EPUBCheck、ローカル試読棚、実配布ツリーの全14冊ブラウザ試験は成功。原稿変更なし。
+- [公開ワークフロー](https://github.com/yuta-ara/great-words/actions/runs/50058212698) 成功。公開コミット `9167b8bf30c62ef0bb6ce8a40980c1fd1ce6c338`、リリース `5cc0e42eca72d7e408fcab70ba33f374b4cbe0582d7155ff13b47b7b4a25b65a`。14冊すべてのHTML・EPUB・PDF・表紙・縮小表紙のGit上の存在と非ゼロサイズを照合。objects全体約149.7MB（過去の部分転送物含む）。
+- GitHub Pages の [デプロイ](https://github.com/yuta-ara/great-words/actions/runs/50059317065) は公開コミットから別途発火。サイト https://yuta-ara.github.io/great-words/ の配信確認を行う。
