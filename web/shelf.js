@@ -66,9 +66,11 @@ async function open(row,push){
 }
 function showShelf(){ $('#reading').hidden=true;$('#shelf').hidden=false;$('#book').removeAttribute('src');requestAnimationFrame(()=>scrollTo(0,storedScroll)) }
 async function route(){const id=new URLSearchParams(location.search).get('book');if(id){try{await open(await detail(id),false)}catch(e){showShelf();fail(e)}}else showShelf()}
-$('#back').onclick=()=>{if(history.state?.book)history.back();else{history.replaceState(null,'',location.pathname);showShelf()}};
+// The iframe may add an entry to the joint session history. A shelf button must
+// close the reader directly, never navigate the iframe's history by accident.
+$('#back').onclick=()=>{history.replaceState(null,'',location.pathname);showShelf()};
 window.addEventListener('popstate',()=>route().catch(fail));
-window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==$('#book').contentWindow)return;if(e.data?.type==='araki-position'&&/^it-[a-z0-9-]+$/.test(e.data.anchor)){history.replaceState(history.state,'',location.pathname+location.search+'#'+e.data.anchor)}});
+window.addEventListener('message',e=>{if($('#reading').hidden||e.origin!==location.origin||e.source!==$('#book').contentWindow)return;if(e.data?.type==='araki-position'&&/^it-[a-z0-9-]+$/.test(e.data.anchor)){history.replaceState(history.state,'',location.pathname+location.search+'#'+e.data.anchor)}});
 $('#more').onclick=()=>more().catch(fail);
 $('#search').onsubmit=async e=>{
   e.preventDefault();if(loading)return;const q=norm($('#query').value.trim());if(!q)return;
