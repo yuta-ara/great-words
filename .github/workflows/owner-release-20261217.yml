@@ -1,0 +1,77 @@
+# One-time owner-approved release: exact 14 manuscripts in approved books tree.
+# Does not change the independent-signature gate in press.yml.
+name: Owner-approved 14-book release (2026-12-17)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/owner-release-20261217.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: araki-owner-release-20261217
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify exact owner-approved batch
+        run: |
+          test "$(git rev-parse HEAD:books)" = "e730da079a16aeceaa05a11f0c25252fd401cb20"
+          test "$(find books -maxdepth 1 -type f -name '*.json' | wc -l)" = 14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r requirements-press.txt playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Validate and generate every approved book
+        run: |
+          python scripts/publish.py validate --all
+          python -m unittest discover -s tests/press -v
+          python scripts/publish.py build --all --out "$RUNNER_TEMP/owner-out" --epubcheck
+          python scripts/publish.py verify --out "$RUNNER_TEMP/owner-out"
+          python scripts/publish.py preview --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
+          python tests/press/browser_smoke.py "$RUNNER_TEMP/owner-site"
+      - name: Install complete media and validate before publishing
+        run: |
+          python scripts/pages.py "$RUNNER_TEMP/owner-out" "$RUNNER_TEMP/owner-site" --owner
+          python tests/press/browser_smoke.py .
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          current=json.loads(Path('current.json').read_bytes())
+          manifest=json.loads(Path(current['manifest']).read_bytes())
+          assert manifest['total']==14
+          PY
+          git add -- objects/ releases/ current.json
+          git diff --cached --stat | tail -n 3
+      - name: Commit atomically without overwriting concurrent updates
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          if git diff --cached --quiet; then
+            echo "Already installed" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Publish owner-approved 14 verified books with all media'
+          git push origin HEAD:refs/heads/main
+          echo "Published commit: $(git rev-parse HEAD). Pages deployment must be verified separately." >> "$GITHUB_STEP_SUMMARY"
+      - name: Clean temporary files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/owner-out" "$RUNNER_TEMP/owner-site"
