@@ -48,3 +48,8 @@
 - GitHub Pages の [デプロイ](https://github.com/yuta-ara/great-words/actions/runs/50059317065) は公開コミットから別途発火。サイト https://yuta-ara.github.io/great-words/ の配信確認を行う。
 
 - 公開後、[Pagesデプロイ](https://github.com/yuta-ara/great-words/actions/runs/50059495212) 成功。公開サイトの本棚に14冊、代表書籍の本文・頁送り・PDF/EPUBリンクが表示された。別書籍で読書開始直後の「本棚に戻る」がiframeの履歴のみを戻してしまう場合を実機再現したため、棚への直接復帰と非表示中の古い位置通知の無視に修正。即時の戻る操作をブラウザ回帰試験に追加。本文・媒体・currentは不変。
+
+## 2026-12-17 新刊11冊追加・25冊公開と恒常自動公開
+
+- [25冊限定公開Actions](https://github.com/yuta-ara/great-words/actions/runs/50067666898) 成功。公開コミット `eeddb7c8b3009e56b1f6dbf8e314cc64ca234c3b`、リリース `2a910d0d71ac362238c32dd0e97ffefdf299a74431e9dd9745fe75649701f7ba`。旧14冊を検証再利用、新11冊生成。25冊のHTML・EPUB・PDF・表紙・縮小表紙全点がGit上に存在することを照合。objects全体約265.1MB。初回のPages配信は [この実行](https://github.com/yuta-ara/great-words/actions/runs/50069291992)。
+- 恒常オーナー承認を取得し、新規IDの機械検証合格後自動公開を実装。旧版の改変・削除は対象外。分量不合格の保留、個別選択の厳密検査、旧棚を守る競合・容量ガード、既存署名ルートの維持。独立審査は別扱い。追加回帰試験と自動ワークフローの実行結果を確認する。

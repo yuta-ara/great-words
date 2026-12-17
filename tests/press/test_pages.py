@@ -68,3 +68,16 @@ class Pages(unittest.TestCase):
         with patch('pages.approval'):
             install(self.site,tag,records,self.root/'private','',self.root)
         self.assertEqual(inspect(self.out,self.root,self.root)[0],tag)
+
+    def test_explicit_subset_keeps_unapproved_input_out_of_shelf(self):
+        # A malformed/unapproved sibling may be held while a valid new book
+        # proceeds. Default signed inspection must remain all-or-nothing.
+        write_json(self.root/'books/held.json',dict(id='held',version='1.0.0',schema_version=4,title='保留'))
+        with self.assertRaisesRegex(PressError,'MISSING'):
+            inspect(self.out,self.site,self.root)
+        tag,records=inspect(self.out,self.site,self.root,expected_ids={'demo'})
+        self.assertEqual([r['id'] for r in records],['demo'])
+        with self.assertRaisesRegex(PressError,'SELECTION'):
+            inspect(self.out,self.site,self.root,expected_ids={'demo','held'})
+        install(self.site,tag,records,root=self.root,owner=True)
+        self.assertEqual(inspect(self.out,self.root,self.root,expected_ids={'demo'})[0],tag)
