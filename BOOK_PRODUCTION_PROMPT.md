@@ -1,4 +1,4 @@
-# 荒木書店 書籍制作共通プロンプト v1.2
+# 荒木書店 書籍制作共通プロンプト v1.3
 
 ## 制作テーマ
 
@@ -21,7 +21,8 @@
 - COVER_GUIDE.md
 - JSON_ARCHITECTURE.md
 - IMPLEMENTATION_SPEC.md
-- schemas/book-v3.schema.json
+- BOOK_JSON_V4.md、schemas/book-v4.schema.json、templates/print_v4/demo.json（新刊では旧入稿規格より優先）
+- 出典参照・外部図版を必要とするv3企画に限り schemas/book-v3.schema.json
 
 editorial/examples/ の reference-v1.json、guide-extracted-v1.json、supplement-v1.json（執筆参考140組）を参照する。評価専用データは執筆に使用しない。取得できない必須資料を読んだふりで補わない。正式ドキュメントを変更してはならない。
 
@@ -42,7 +43,7 @@ editorial/examples/ の reference-v1.json、guide-extracted-v1.json、supplement
 
 - STRUCTURE_GUIDE.md に従い、本文4万〜7万字、A5判200ページを目標とする（組版実測180〜220頁）。
 - 全予定篇の本文を実際に書く。仮置き、空欄、短いサンプルの水増し、同文反復、捏造、未解決の指摘を残さない。
-- 一冊一JSON、schema_version 3、紙面 flow / compare / turn。スキーマと厳密な読み取り規則に準拠する。
+- 一冊一JSON、原則 schema_version 4。前後書きと奥付を収め、篇に合う紙面を8種から選ぶ。めくって初めて見せる一文には role に punchline を指定する。全篇に同じ演出を強制しない。スキーマと厳密な読み取り規則に準拠する。
 - JSONのみで成立する標準表紙を利用し、外部画像や書籍専用プログラムを要求しない。
 - 制作情報を本文に入れず、UTF-8の {id}.json としてファイルを作成。IDとファイル名は一致させる。
 - 実行可能ならJSONスキーマおよび共通検証器で検査し、組版可能なら実測頁数・媒体整合も確認する。できない検査は未実施と区別する。
