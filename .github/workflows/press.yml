@@ -1,9 +1,11 @@
-name: Press v3 validation
+name: Press v3 + v4 validation
 on:
   pull_request:
     paths:
       - 'books/**'
       - 'scripts/press/**'
+      - 'templates/print_v4/**'
+      - 'scripts/watch.py'
       - 'scripts/publish.py'
       - 'schemas/**'
       - 'web/**'
@@ -21,6 +23,8 @@ on:
     paths:
       - 'books/**'
       - 'scripts/press/**'
+      - 'templates/print_v4/**'
+      - 'scripts/watch.py'
       - 'scripts/publish.py'
       - 'schemas/**'
       - 'web/**'
@@ -69,15 +73,17 @@ jobs:
         run: |
           python scripts/publish.py build --all --out "$RUNNER_TEMP/press-out" --epubcheck
           python scripts/publish.py verify --out "$RUNNER_TEMP/press-out"
-      - name: Browser smoke (local preview and empty public shelf)
+      - name: Browser smoke (local preview and public shelf)
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
+          python templates/print_v4/layout.py templates/print_v4/demo.json "$RUNNER_TEMP/fixed" > "$RUNNER_TEMP/fixed-plan.json"
+          python tests/press/fixed_browser.py "$RUNNER_TEMP/fixed/book.html"
           PYTHONPATH=scripts python -c 'from press.preview import preview;from pathlib import Path;import os; p=Path(os.environ["RUNNER_TEMP"]);preview(p/"press-out",p/"press-site")'
           python tests/press/browser_smoke.py "$RUNNER_TEMP/press-site"
           python tests/press/browser_smoke.py --fixtures
-          python tests/press/browser_smoke.py . --public-empty
+          python tests/press/browser_smoke.py .
       - name: Remove temporary output
         if: always()
-        run: rm -rf "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
+        run: rm -rf "$RUNNER_TEMP/fixed" "$RUNNER_TEMP/fixed-plan.json" "$RUNNER_TEMP/press-out" "$RUNNER_TEMP/press-site"
 # No saved Actions artifacts or unreviewed publication.
