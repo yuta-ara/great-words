@@ -15,13 +15,23 @@ FILES=('book.html','book.epub','book.pdf','cover.jpg','thumb.jpg')
 def write_json(p,obj):
     p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp')
     tmp.write_bytes(compact(obj)+b'\n');os.replace(tmp,p)
+def fixed_document(doc):
+    if 'schema_version' not in doc.get('meta', {}):
+        raise PressError('MISSING_FIELD','/meta/schema_version',exit_code=4)
+    if doc['meta']['schema_version'] != 4:
+        return False
+    if not isinstance(doc.get('source_book'), dict):
+        raise PressError('MISSING_FIELD','/source_book',exit_code=4)
+    return True
+
 def key_for(doc,raw):
+    fixed = fixed_document(doc)
     assets=set()
     for n in doc['ordered_nodes']:
         if n['kind']=='block' and n['value']['type']=='figure':assets.add(n['value']['asset']['sha256'])
     if 'art' in doc['meta'].get('cover',{}):assets.add(doc['meta']['cover']['art']['sha256'])
     code_paths=sorted((ROOT/'scripts/press').glob('*.py'))+[ROOT/'schemas/book-v3.schema.json',ROOT/'scripts/publish.py']
-    if doc['meta']['schema_version']==4:
+    if fixed:
         code_paths+=sorted(p for p in (ROOT/'templates/print_v4').iterdir() if p.suffix in ('.py','.html','.txt'))+[ROOT/'schemas/book-v4.schema.json']
     code_hash=sha(compact([[p.relative_to(ROOT).as_posix(),sha(p.read_bytes())] for p in code_paths]))
     css_hash=sha(compact([sha((ROOT/'web'/f).read_bytes()) for f in ('reader.css','print.css','reader.js')]))
@@ -53,9 +63,12 @@ def check_epub(dest,epubcheck):
         r=subprocess.run([*cmd,str(dest/'book.epub')],capture_output=True,text=True)
         if r.returncode or re.search(r'WARNING\(',r.stdout+r.stderr) or not re.search(r'0 fatals / 0 errors / 0 warnings',r.stdout+r.stderr):raise PressError('EPUBCHECK',detail='nonzero or warning',exit_code=4)
 def verify_object(doc,dest,epubcheck=False):
-    if doc['meta']['schema_version']==4:
+    if fixed_document(doc):
         from .fixed import job
         checks=job('verify.py',doc['source_book'],dest)
+        for field in ('pdf_pages','phone_pages','html_values','epub_values'):
+            if type(checks.get(field)) is not int or checks[field] < 1:
+                raise PressError('V4_CHECKS','/checks/'+field,exit_code=4)
         check_epub(dest,epubcheck)
         return dict(checks,epubcheck=epubcheck)
     expected=expected_values(doc);html=parse_html_file(dest/'book.html')

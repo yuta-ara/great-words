@@ -28,6 +28,39 @@ class Fixed(unittest.TestCase):
             prepare(self.b)["chapters"][0]["items"][0]["layout"]["mode"], "spread"
         )
 
+    def test_item_only_template_and_reading_order(self):
+        from press.document import document
+        from press.render import render, expected_values
+        from press.build import value_list, verify_object
+        from xml.etree import ElementTree as ET
+
+        del self.b["template"]
+        self.item["template"] = "reversal"
+        self.b["back"]["blurb"] = "会議の外で話そう。"
+        before = deepcopy(self.b)
+        doc = document(self.b)
+        nodes = doc["ordered_nodes"]
+        self.assertEqual(
+            [n["kind"] for n in nodes],
+            ["preface", "block", "chapter", "item", "block", "block",
+             "afterword", "block", "colophon", "blurb"],
+        )
+        self.assertEqual(nodes[3]["template"], "reversal")
+        self.assertTrue(nodes[5]["break_before"])
+        self.assertEqual(doc["source_book"], before)
+        self.assertEqual(self.b, before)
+        groups = render(doc, lambda _: "")
+        tree = ET.fromstring("<body>" + "".join(groups.values()) + "</body>")
+        self.assertEqual(value_list(tree), expected_values(doc))
+        self.assertEqual(value_list(tree)[-1], self.b["back"]["blurb"])
+
+        del doc["source_book"]
+        with self.assertRaisesRegex(PressError, "source_book"):
+            verify_object(doc, Path("unused"))
+        del self.b["back"]["colophon"]
+        with self.assertRaisesRegex(PressError, "V4_SCHEMA"):
+            document(self.b)
+
     def test_rejections(self):
         for mutation in [
             lambda i: i.update(layout={"cut": 2}),

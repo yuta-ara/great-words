@@ -52,11 +52,11 @@ def main():
             for p in paths():
                 b,raw=read(p);validate(b);d=document(b);key=None;values=[]
                 for n in d['ordered_nodes']:
-                    if n['kind'] in ('item','chapter','source','as_of'):
+                    if n['kind'] in ('item','chapter','source','as_of','afterword'):
                         if key:items.append((key,' '.join(values)))
                         key=b['id']+':'+n['anchor'] if n['kind']=='item' else None;values=[]
                     if key and n['kind']=='block':
-                        values.extend(expected_values({'ordered_nodes':[n]}))
+                        values.extend(expected_values({'ordered_nodes':[n],'meta':d['meta']}))
                 if key:items.append((key,' '.join(values)))
             for x,y,score in duplicate_candidates(items):emit(phase,'candidate',x,other=y,similarity=score)
             emit(phase,'summary',total=len(items));return 0
