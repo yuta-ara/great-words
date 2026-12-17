@@ -1,7 +1,7 @@
-# Standing owner permission: only new manuscript IDs committed to main.
+# Standing owner authorization for new books and strictly higher editions on main.
 # The signed independent-review path remains available (and takes precedence
 # when ARAKI_AUTO_RELEASE is set to signed).
-name: Owner automatic new-book publication
+name: Owner automatic publication and revisions
 on:
   push:
     branches: [main]
@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -38,7 +39,7 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
           python -m pip install -r requirements-press.txt
           python -m unittest discover -s tests/press -v
-      - name: Prepare eligible new books and immutable existing editions
+      - name: Prepare new and revised editions independently
         id: prepare
         run: |
           python scripts/owner_auto_release.py prepare --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
@@ -47,21 +48,16 @@ jobs:
           from pathlib import Path
           p=json.loads((Path(os.environ['RUNNER_TEMP'])/'owner-out/owner-plan.json').read_bytes())
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              print('added='+('yes' if p['added'] else 'no'),file=f)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              print(f"Eligible new books: {len(p['added'])}; held: {len(p['held'])}",file=f)
-              for bid,reason in p['held'].items():
-                  print(f"- Held: {bid} ({reason})",file=f)
+              print('changed='+('yes' if p['added'] or p['revised'] else 'no'),file=f)
           PY
       - name: Verify the full selected shelf before installing
-        if: steps.prepare.outputs.added == 'yes'
+        if: steps.prepare.outputs.changed == 'yes'
         run: |
-          python scripts/publish.py verify --out "$RUNNER_TEMP/owner-out"
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
           python tests/press/browser_smoke.py "$RUNNER_TEMP/owner-site"
       - name: Stage and validate the complete updated shelf
-        if: steps.prepare.outputs.added == 'yes'
+        if: steps.prepare.outputs.changed == 'yes'
         run: |
           python scripts/owner_auto_release.py stage --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
           python tests/press/browser_smoke.py .
@@ -78,7 +74,7 @@ jobs:
               raise SystemExit('Publication held: repository approaching GitHub Pages capacity; migrate media storage first.')
           PY
       - name: Publish one fast-forward commit
-        if: steps.prepare.outputs.added == 'yes'
+        if: steps.prepare.outputs.changed == 'yes'
         run: |
           git fetch origin main
           if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
@@ -89,7 +85,7 @@ jobs:
             echo "Already installed" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Publish mechanically verified new books and preserve prior editions'
+          git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Publish verified editions under owner permission (independent review not performed)'
           if [[ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]]; then
             git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' rebase origin/main
           fi

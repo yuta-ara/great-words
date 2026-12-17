@@ -1,0 +1,37 @@
+name: Owner edition integration
+on:
+  pull_request:
+    paths:
+      - 'scripts/owner_auto_release.py'
+      - 'scripts/pages.py'
+      - 'tests/press/*owner*.py'
+      - '.github/workflows/owner-*.yml'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install publishing dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r requirements-press.txt playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Check owner rules
+        run: python -m unittest discover -s tests/press -p 'test_owner_auto.py' -v
+      - name: Assemble and open isolated mixed shelf
+        run: python tests/press/owner_media_smoke.py
+      - name: Check every current reader independently
+        run: python tests/press/browser_smoke.py .

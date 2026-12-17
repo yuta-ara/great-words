@@ -1,17 +1,17 @@
-"""Standing-owner-approved publication of new manuscript IDs only.
-
-Existing immutable editions are rechecked and preserved; independently signed
-release remains a separate path. No editorial scores or review records are made.
-"""
+"""Build owner-authorized new titles and higher editions in isolation."""
 import argparse
 import concurrent.futures as futures
 import json
 import shutil
+import subprocess
+import re
+import os
+from press.release import version
 from pathlib import Path
 
 from pages import catalogue, checked, inspect, install, require
 from press.build import FILES, build_one, key_for, verify_object, write_json
-from press.discover import ROOT, PressError, blobsha, paths, read, sha, strict
+from press.discover import ROOT, ID, PressError, blobsha, paths, read, sha, strict
 from press.document import body_characters, document
 from press.preview import preview
 from press.quality import volume_ok
@@ -26,14 +26,53 @@ def safe_dir(value):
 def source_map(root=ROOT):
     return {p.stem: p for p in paths(root)}
 
-def existing_source(row, path):
+def classify(row, path):
+    """Compare with the published row, never with the preceding push."""
     book, raw = read(path)
-    validate(book)
-    doc = document(book)
-    key = key_for(doc, raw)
-    require(row['key'] == key and row['version'] == book['version']
-            and row['title'] == book['title'], 'EXISTING_EDITION_CHANGED ' + row['id'])
-    return book, raw, doc, key
+    value = book.get('version')
+    require(isinstance(value, str) and re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', value),
+            'INVALID_VERSION')
+    if row is None:
+        return 'added'
+    require(row['title'] == book.get('title'), 'TITLE_CHANGED')
+    before, after = version(row['version']), version(value)
+    require(after >= before, 'VERSION_DOWNGRADE')
+    if after > before:
+        return 'revised'
+    try:
+        validate(book)
+        key = key_for(document(book), raw)
+    except (PressError, ValueError, TypeError, KeyError) as exc:
+        raise PressError('VERSION_CONFLICT', detail=str(exc)[:160]) from exc
+    require(row['key'] == key, 'VERSION_CONFLICT')
+    return 'unchanged'
+
+
+def recover(row, dest, root):
+    """Find the exact released input in checked-out history, never restore it over books/."""
+    bid = row['id']
+    require(ID.fullmatch(bid), 'BAD_ID')
+    name = 'books/' + bid + '.json'
+    commits = subprocess.check_output(
+        ['git', 'log', '--format=%H', 'HEAD', '--', name], cwd=root, text=True)
+    for commit in commits.splitlines():
+        result = subprocess.run(['git', 'show', commit + ':' + name], cwd=root, capture_output=True)
+        if result.returncode:
+            continue
+        dest.write_bytes(result.stdout)
+        try:
+            if classify(row, dest) == 'unchanged':
+                return
+        except (PressError, ValueError, KeyError, TypeError):
+            continue
+    raise PressError('PREVIOUS_SOURCE_UNAVAILABLE ' + bid)
+
+
+def existing_source(row, path):
+    require(classify(row, path) == 'unchanged', 'OLD_KEY ' + row['id'])
+    book, raw = read(path)
+    return book, raw, document(book), row['key']
+
 
 def seed(row, path, out, root=ROOT):
     bid = row['id']
@@ -70,8 +109,33 @@ def new_candidate(path, out):
         if recpath.exists():
             recpath.unlink()
         code = e.code if isinstance(e, PressError) else type(e).__name__
-        print('Held new edition:', bid, code, flush=True)
+        print('Held candidate:', bid, code, str(e)[:250], flush=True)
         return bid, code
+
+def assess(path, old, out):
+    bid = path.stem
+    try:
+        state = classify(old.get(bid), path)
+        if state != 'unchanged':
+            _, error = new_candidate(path, out)
+            if error:
+                return bid, 'held', error
+        return bid, state, None
+    except Exception as exc:
+        code = exc.code if isinstance(exc, PressError) else type(exc).__name__
+        print('Held candidate:', bid, code, str(exc)[:250], flush=True)
+        return bid, 'held', code
+
+
+def report(plan):
+    print(json.dumps(plan, ensure_ascii=False), flush=True)
+    with open(os.environ.get('GITHUB_STEP_SUMMARY', os.devnull), 'a') as f:
+        print('Owner authorization only. Independent review not performed. No review score.', file=f)
+        for group in ('added', 'revised', 'held'):
+            print(f"- {group}: {len(plan[group])}", file=f)
+            for bid in plan[group]:
+                print('  -', bid, plan['held'].get(bid, ''), file=f)
+
 
 def prepare(out, site, root=ROOT):
     require(not out.exists() or not any(out.iterdir()), 'OUTPUT_NOT_EMPTY')
@@ -80,47 +144,81 @@ def prepare(out, site, root=ROOT):
             'OVERLAPPING_OUTPUT')
     previous, old = catalogue(root)
     inputs = source_map(root)
-    require(set(old) <= set(inputs), 'REMOVAL_HELD')
-    new = sorted(set(inputs) - set(old))
+    require(set(old) <= set(inputs), 'REMOVAL_HELD ' + str(sorted(set(old)-set(inputs))))
     out.mkdir(parents=True, exist_ok=True)
-    # Preflight existing originals even when a push only edits an old ID.
-    # Standing permission covers new IDs, not removal or replacement.
-    for bid, row in old.items():
-        existing_source(row, inputs[bid])
-    if not new:
-        plan = dict(previous=previous, selected=sorted(old), added=[], held={})
-        write_json(out/'owner-plan.json', plan)
-        print('No new manuscript IDs; current shelf unchanged.', flush=True)
+    with futures.ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda p: assess(p, old, out), inputs.values()))
+    added = sorted(b for b, kind, _ in results if kind == 'added')
+    revised = sorted(b for b, kind, _ in results if kind == 'revised')
+    held = {b:code for b, kind, code in results if kind == 'held'}
+    selected = sorted(set(old) | set(added))
+    plan = dict(previous=previous, selected=selected, added=added, revised=revised, held=held)
+    write_json(out/'owner-plan.json', plan)
+    if not os.environ.get('ARAKI_ISOLATED_TEST'):
+        report(plan)
+    if not added and not revised:
+        require(not held, 'NO_ELIGIBLE_EDITION ' + str(held))
+        print('No new editions; current shelf unchanged.', flush=True)
         return plan
 
+    # This effective source set is private to the runner. A failed revision
+    # must be verified against its original input, not the rejected manuscript.
+    effective = out/'effective'
+    folder = effective/'books'
+    folder.mkdir(parents=True)
+    def materialize(bid):
+        dest = folder/(bid+'.json')
+        if bid in held:
+            recover(old[bid], dest, root)
+        else:
+            shutil.copyfile(inputs[bid], dest)
+        if bid in old and bid not in revised:
+            seed(old[bid], dest, out, root)
     with futures.ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(lambda row: seed(row, inputs[row['id']], out, root), old.values()))
-        results = list(pool.map(lambda bid: new_candidate(inputs[bid], out), new))
-    added = sorted(bid for bid, error in results if error is None)
-    held = {bid:error for bid,error in results if error is not None}
-    selected = sorted(set(old) | set(added))
-    plan = dict(previous=previous, selected=selected, added=added, held=held)
-    write_json(out/'owner-plan.json', plan)
-    print(json.dumps(plan, ensure_ascii=False), flush=True)
-    require(added, 'NO_ELIGIBLE_NEW_BOOKS')
+        list(pool.map(materialize, selected))
     preview(out, site)
-    inspect(out, site, root, expected_ids=selected)
+    inspect(out, site, effective, expected_ids=selected)
     return plan
+
 
 def stage(out, site, root=ROOT):
     plan = strict((out/'owner-plan.json').read_bytes())
     previous, old = catalogue(root)
     require(previous == plan['previous'], 'SHELF_MOVED')
-    require(plan['added'] and set(plan['selected']) == set(old) | set(plan['added'])
-            and not set(plan['added']) & set(old), 'SELECTION')
-    tag, records = inspect(out, site, root, expected_ids=plan['selected'])
+    added, revised = set(plan['added']), set(plan['revised'])
+    require((added or revised) and not added & set(old) and revised <= set(old)
+            and set(plan['selected']) == set(old) | added
+            and not (added | revised) & set(plan['held']), 'SELECTION')
+    effective = out/'effective'
+    tag, records = inspect(out, site, effective, expected_ids=plan['selected'])
+    audit = []
     for record in records:
-        if record['id'] in plan['added']:
-            require(not record['legacy'] and volume_ok(record), 'VOLUME')
+        bid = record['id']
+        if bid in added or bid in revised:
+            path = root/'books'/(bid+'.json')
+            require(classify(old.get(bid), path) == ('added' if bid in added else 'revised'),
+                    'EDITION ' + bid)
+            require(sha(path.read_bytes()) == record['input_sha256'], 'STALE ' + bid)
+            require(not record['legacy'] and volume_ok(record), 'VOLUME ' + bid)
+            doc = document(read(path)[0])
+            require(key_for(doc, path.read_bytes()) == record['key'], 'KEY ' + bid)
+            verify_object(doc, out/'objects'/bid/record['key'], True)
+            audit.append(dict(id=bid, previous=old.get(bid, {}).get('version'),
+                              version=record['version'], key=record['key'],
+                              input_sha256=record['input_sha256']))
+        else:
+            require(record['row'] == old[bid] and record['key'] == old[bid]['key'],
+                    'PRESERVE ' + bid)
     install(site, tag, records, root=root, owner=True)
-    inspect(out, root, root, expected_ids=plan['selected'])
+    inspect(out, root, effective, expected_ids=plan['selected'])
+    receipt = dict(authorization='owner', independent_review='not_performed',
+                   previous_release=previous, release=tag, editions=audit)
+    receipt_path = root/'releases'/tag/'owner-release.json'
+    require(not receipt_path.exists() and not receipt_path.is_symlink(), 'AUDIT_EXISTS')
+    write_json(receipt_path, receipt)
     print('Staged verified catalogue:', len(records), 'books, release', tag, flush=True)
     return plan
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
