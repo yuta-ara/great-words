@@ -1,0 +1,100 @@
+# Standing owner permission: only new manuscript IDs committed to main.
+# The signed independent-review path remains available (and takes precedence
+# when ARAKI_AUTO_RELEASE is set to signed).
+name: Owner automatic new-book publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'books/*.json'
+      - '.github/workflows/owner-auto-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: araki-owner-release-20261217
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.ARAKI_AUTO_RELEASE != 'signed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies and test publication guards
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r requirements-press.txt
+          python -m unittest discover -s tests/press -v
+      - name: Prepare eligible new books and immutable existing editions
+        id: prepare
+        run: |
+          python scripts/owner_auto_release.py prepare --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=json.loads((Path(os.environ['RUNNER_TEMP'])/'owner-out/owner-plan.json').read_bytes())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('added='+('yes' if p['added'] else 'no'),file=f)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print(f"Eligible new books: {len(p['added'])}; held: {len(p['held'])}",file=f)
+              for bid,reason in p['held'].items():
+                  print(f"- Held: {bid} ({reason})",file=f)
+          PY
+      - name: Verify the full selected shelf before installing
+        if: steps.prepare.outputs.added == 'yes'
+        run: |
+          python scripts/publish.py verify --out "$RUNNER_TEMP/owner-out"
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python tests/press/browser_smoke.py "$RUNNER_TEMP/owner-site"
+      - name: Stage and validate the complete updated shelf
+        if: steps.prepare.outputs.added == 'yes'
+        run: |
+          python scripts/owner_auto_release.py stage --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
+          python tests/press/browser_smoke.py .
+          git add -- objects/ releases/ current.json
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          root=Path('.')
+          files=[root/os.fsdecode(p) for p in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if p]
+          sizes=[p.stat().st_size for p in files if p.is_file()]
+          total=sum(sizes)
+          print(f'Tracked file bytes: {total}', flush=True)
+          if total > 900 * 1024 * 1024 or any(n >= 100 * 1024 * 1024 for n in sizes):
+              raise SystemExit('Publication held: repository approaching GitHub Pages capacity; migrate media storage first.')
+          PY
+      - name: Publish one fast-forward commit
+        if: steps.prepare.outputs.added == 'yes'
+        run: |
+          git fetch origin main
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            # Only an unrelated documentation change may be carried forward.
+            git diff --quiet HEAD origin/main -- books scripts templates schemas web index.html current.json releases objects requirements-press.txt .github/workflows
+          fi
+          if git diff --cached --quiet; then
+            echo "Already installed" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Publish mechanically verified new books and preserve prior editions'
+          if [[ "$(git rev-parse HEAD^)" != "$(git rev-parse origin/main)" ]]; then
+            git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' rebase origin/main
+          fi
+          git push origin HEAD:refs/heads/main
+          echo "Published commit: $(git rev-parse HEAD); Pages deployment follows separately." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove temporary output
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/owner-out" "$RUNNER_TEMP/owner-site"

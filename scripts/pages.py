@@ -40,10 +40,15 @@ def catalogue(root):
     require(len(rows) == manifest['total'], 'COUNT')
     return tag, rows
 
-def inspect(out, site, root=ROOT):
+def inspect(out, site, root=ROOT, expected_ids=None):
     tag, rows = catalogue(site)
     records = []
-    for path in paths(root):
+    inputs = paths(root)
+    if expected_ids is not None:
+        expected_ids = set(expected_ids)
+        require(expected_ids and set(rows) == expected_ids and expected_ids <= {p.stem for p in inputs}, 'SELECTION')
+        inputs = [p for p in inputs if p.stem in expected_ids]
+    for path in inputs:
         book, raw = read(path)
         bid = path.stem
         record = strict(checked(out, 'records/'+bid+'.json'))
