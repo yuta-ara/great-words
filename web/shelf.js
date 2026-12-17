@@ -59,7 +59,8 @@ async function open(row,push){
     const f=new URL(row[k],root);
     if(f.origin!==root.origin||!f.pathname.startsWith(root.pathname))continue;
     const link=document.createElement('a');link.textContent=k.toUpperCase();
-    link.download=row.id+'.'+k;link.href=f;media.append(link)
+    link.download=row.id+'.'+k;link.href=f;
+    fetch(f,{method:'HEAD'}).then(r=>{if(r.ok&&$('#book').src===url.href)media.append(link)}).catch(()=>{})
   }
   url.hash=anchor;$('#book').src=url;$('#book').title=row.title
 }
