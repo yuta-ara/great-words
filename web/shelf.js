@@ -242,12 +242,12 @@ function pageSentences(paper){
 }
 function prepareSpeech(paper,next){
   const synth=window.speechSynthesis;
-  const ink=paper.ownerDocument.createElement('style');
-  ink.textContent='text.araki-speaking{paint-order:stroke;stroke:#ffc950;stroke-width:3px;stroke-linejoin:round;fill:#22160c}';
-  paper.ownerDocument.head.append(ink);
   let running=false,queue=[],position=0,spoken,marked=[],firstPage;
   function clearMark(){
-    for(const line of marked)line.classList.remove('araki-speaking');
+    for(const {line,background} of marked){
+      background.remove();
+      line.classList.remove('araki-speaking');
+    }
     marked=[];
   }
   function stop(label='読み上げ'){
@@ -288,8 +288,22 @@ function prepareSpeech(paper,next){
     utterance.onstart=()=>{
       if(spoken!==utterance)return;
       clearMark();
-      marked=lines;
-      for(const line of marked)line.classList.add('araki-speaking');
+      marked=lines.map(line=>{
+        const box=line.getBBox();
+        const background=line.ownerDocument.createElementNS(line.namespaceURI,'rect');
+        background.setAttribute('x',box.x-2);
+        background.setAttribute('y',box.y);
+        background.setAttribute('width',box.width+4);
+        background.setAttribute('height',box.height);
+        background.setAttribute('rx',2);
+        background.setAttribute('fill','#e9c879');
+        background.setAttribute('fill-opacity','0.25');
+        background.setAttribute('pointer-events','none');
+        background.setAttribute('aria-hidden','true');
+        line.before(background);
+        line.classList.add('araki-speaking');
+        return {line,background};
+      });
     };
     utterance.onend=()=>{
       if(spoken!==utterance)return;
@@ -326,7 +340,6 @@ function prepareSpeech(paper,next){
   return {dispose(){
     onChange.disconnect();
     stop();
-    ink.remove();
     speechButton.onclick=null;
   }};
 }
