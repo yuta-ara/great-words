@@ -5,3 +5,22 @@
 #formats button{margin-right:auto}
 #formats a{display:grid;place-items:center;min-width:44px;min-height:44px;color:#72291e;font:14px Georgia,serif;text-decoration:none}
 #formats a:focus-visible,#formats a:hover{text-decoration:underline}
+
+#search{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:min(100%,44rem);margin-bottom:22px}
+#search label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#search input{width:100%;min-width:0}
+#discovery{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-bottom:20px;border-bottom:1px solid #bdb4a5}
+#discovery h2{flex:0 0 100%;font-size:16px;margin:0}
+#themes{display:flex;flex-wrap:wrap;gap:6px}
+#discovery button{border-radius:999px;font-size:14px}
+#all{background:#24211e;color:#fff;border-color:#24211e}
+#status:empty{display:none}
+@media(max-width:600px){
+  #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  #discovery{padding-bottom:14px}
+  #search{margin-bottom:16px}
+}
+#formats{gap:4px;flex-wrap:wrap}
+#formats button{margin-inline:6px 0;padding-inline:8px;font-size:14px}
+#formats select{min-height:44px;max-width:70px;font:inherit;color:inherit;background:#fff;border:1px solid #9e9483;border-radius:4px}
+#formats a{min-width:38px}

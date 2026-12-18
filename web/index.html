@@ -1,3 +1,36 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>荒木書店</title><link rel="stylesheet" href="shelf.css"><script src="shelf.js" defer></script></head>
-<body><header><a class="brand" href="./">荒木書店</a><form id="search"><label for="query">書籍を検索</label><input id="query" type="search" placeholder="書名・カテゴリ"><button>検索</button><button id="reset" type="button">クリア</button></form></header><main id="shelf"><h1>本棚</h1><p id="status" role="status">読み込み中</p><div id="cards"></div><button id="more" hidden>もっと見る</button></main><section id="reading" hidden><button id="back">本棚に戻る</button><iframe title="書籍本文" id="book"></iframe></section></body></html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>荒木書店</title>
+  <link rel="stylesheet" href="shelf.css?v=20261218">
+  <script src="shelf.js?v=20261218" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="./">荒木書店</a></header>
+  <main id="shelf">
+    <form id="search" role="search">
+      <label for="query">書籍を検索</label>
+      <input id="query" type="search" placeholder="書名・副題で探す">
+      <button>検索</button>
+      <button id="reset" type="button" hidden>クリア</button>
+    </form>
+    <nav id="discovery" aria-label="テーマから探す">
+      <h2>テーマから探す</h2>
+      <div id="themes"></div>
+      <button id="all" type="button" disabled>すべての本</button>
+    </nav>
+    <section aria-labelledby="shelf-title">
+      <h1 id="shelf-title">新刊</h1>
+      <p id="status" role="status">読み込み中</p>
+      <div id="cards"></div>
+      <button id="more" type="button" hidden>もっと見る</button>
+    </section>
+  </main>
+  <section id="reading" hidden>
+    <button id="back" type="button">本棚に戻る</button>
+    <iframe title="書籍本文" id="book"></iframe>
+  </section>
+</body>
+</html>
