@@ -5,6 +5,7 @@
   const xml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   let templatePromise;
+  const publicTemplate=new URL("edition-reader.html",document.currentScript.src);
 
   async function unpack(envelope, row) {
     if (!('DecompressionStream' in window)) throw new Error('このブラウザでは電子書籍を開けません。ブラウザを更新してください。');
@@ -20,7 +21,7 @@
 
   async function reader(root, row, body) {
     if (!templatePromise) {
-      templatePromise = fetch(new URL('templates/print_v4/reader.html',root)).then(r => {
+      templatePromise = fetch(publicTemplate).then(r => {
         if (!r.ok) throw new Error('共通の読書画面を読み込めません');
         return r.text();
       }).catch(e => { templatePromise=null; throw e; });

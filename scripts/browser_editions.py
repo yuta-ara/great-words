@@ -60,7 +60,7 @@ def recover_record(row, path, dest):
     return dict(record, row=row)
 
 
-def preview(out, site, publication_root=ROOT):
+def preview(out, site, ranks=None):
     from pages import require
     require(not site.exists() or not any(site.iterdir()), 'PREVIEW_NOT_EMPTY')
     site.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def preview(out, site, publication_root=ROOT):
         r = strict(p.read_bytes())
         bid = r['id']
         rank = REG['baseline_order'].index(bid) if bid in REG['baseline_order'] else 999999
-        r['rank'] = [1,rank,bid]
+        r['rank'] = [1,ranks[bid] if ranks is not None else rank,bid]
         d = site/'objects'/bid/r['key']
         d.mkdir(parents=True)
         for f in filenames(r):
@@ -78,9 +78,8 @@ def preview(out, site, publication_root=ROOT):
             # include the actual browser payload in the existing catalogue fingerprint
             r['output_hashes']['book.html'] = r['output_hashes'][NAME]
         records.append(r)
-    for f in ('index.html','shelf.js','shelf.css','browser-edition.js'):
+    require((ROOT/'web/edition-reader.html').read_bytes()
+            == (ROOT/'templates/print_v4/reader.html').read_bytes(), 'PUBLIC_READER_DRIFT')
+    for f in ('index.html','shelf.js','shelf.css','browser-edition.js','edition-reader.html'):
         shutil.copy2(ROOT/'web'/f,site/f)
-    template = site/'templates/print_v4/reader.html'
-    template.parent.mkdir(parents=True)
-    shutil.copyfile(ROOT/'templates/print_v4/reader.html',template)
     write_json(site/'current.json',make_catalog(records,site))

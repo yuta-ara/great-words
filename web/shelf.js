@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const root=new URL('./',location.href);
-const browserScript=new URL('browser-edition.js?v=1',document.currentScript.src);
+const browserScript=new URL('browser-edition.js?v=2',document.currentScript.src);
 let browserModule;
 function browserExports(){
   if(window.ArakiEdition)return Promise.resolve(window.ArakiEdition);

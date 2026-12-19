@@ -1,0 +1,66 @@
+name: Retire old per-book file URLs
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/retire-static-media.yml'
+permissions:
+  contents: read
+concurrency:
+  group: araki-owner-release-20261217
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install publication and browser test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk libpango-1.0-0 libpangoft2-1.0-0
+          python -m pip install -r requirements-press.txt playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Verify an identical shelf using only JSON
+        run: |
+          python scripts/retire_static.py prepare --out "$RUNNER_TEMP/retire-out" --site "$RUNNER_TEMP/retire-site"
+          python tests/press/browser_smoke.py "$RUNNER_TEMP/retire-site"
+          book=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["legacy"][0])' "$RUNNER_TEMP/retire-out/migration.json")
+          python tests/press/browser_exports.py "$RUNNER_TEMP/retire-site" "$book"
+      - name: Stage and verify removal without changing manuscript files
+        run: |
+          python scripts/retire_static.py stage --out "$RUNNER_TEMP/retire-out" --site "$RUNNER_TEMP/retire-site"
+          python tests/press/browser_smoke.py .
+          git add -A -- current.json objects releases
+          git diff --cached --quiet -- books web scripts .github
+          python - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          files=[Path(os.fsdecode(p)) for p in subprocess.check_output(['git','ls-files','-z']).split(b'\0') if p]
+          sizes=[p.stat().st_size for p in files if p.is_file()]
+          print('Tracked bytes after migration:',sum(sizes),flush=True)
+          if sum(sizes)>900*1024**2 or any(n>=100*1024**2 for n in sizes):
+              raise SystemExit('Publication held by capacity limit')
+          PY
+      - name: Switch the shelf and remove old files in one commit
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git -c user.name='Araki Press' -c user.email='press@users.noreply.github.com' commit -m 'Migrate active editions to JSON and retire old file URLs'
+          git push origin HEAD:refs/heads/main
+          echo "Migration commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
