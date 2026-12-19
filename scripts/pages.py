@@ -5,6 +5,7 @@ import re
 import shutil
 from pathlib import Path
 from press.build import FILES
+from browser_editions import filenames, NAME as BROWSER_FILE
 from press.discover import ROOT, PressError, paths, read, sha, strict
 from press.quality import approval
 from press.release import version
@@ -58,8 +59,11 @@ def inspect(out, site, root=ROOT, expected_ids=None):
         row = rows.get(bid)
         require(row == record['row'] and re.fullmatch('[0-9a-f]{64}', record['key']), 'RECORD '+bid)
         prefix = 'objects/'+bid+'/'+record['key']+'/'
-        for name in FILES:
+        for name in filenames(record):
             field = {'book.pdf':'pdf','book.epub':'epub','book.html':'html','thumb.jpg':'thumb'}.get(name)
+            if name == BROWSER_FILE:
+                require(row['browser'] == prefix+name and
+                        row['browser_sha256'] == record['output_hashes'][name], 'BROWSER_PATH '+bid)
             if field:
                 require(row[field] == prefix+name, 'PATH '+bid)
             checked(site, prefix+name, record['output_hashes'][name])
@@ -86,7 +90,7 @@ def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
         d=Path('objects')/r['id']/r['key']
         require((root/d).resolve()==root/d,'UNSAFE_OBJECT')
         (root/d).mkdir(parents=True,exist_ok=True)
-        for name in FILES:
+        for name in filenames(r):
             target=root/d/name
             if not target.exists():
                 require(not target.is_symlink(),'UNSAFE_FILE')

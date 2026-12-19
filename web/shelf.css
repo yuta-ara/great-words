@@ -24,3 +24,6 @@
 #formats button{margin-inline:6px 0;padding-inline:8px;font-size:14px}
 #formats select{min-height:44px;max-width:70px;font:inherit;color:inherit;background:#fff;border:1px solid #9e9483;border-radius:4px}
 #formats a{min-width:38px}
+
+/* Typographic covers for browser editions: no per-book image download. */
+#cards .type-cover{display:grid;place-items:center;aspect-ratio:148/210;width:100%;padding:1rem;background:#f5eddd;color:#51261d;border:1px solid #dccab6;font:700 clamp(1rem,2vw,1.35rem)/1.4 serif;text-align:center;overflow-wrap:anywhere}

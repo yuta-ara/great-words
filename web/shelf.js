@@ -1,6 +1,18 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const root=new URL('./',location.href);
+const browserScript=new URL('browser-edition.js?v=1',document.currentScript.src);
+let browserModule;
+function browserExports(){
+  if(window.ArakiEdition)return Promise.resolve(window.ArakiEdition);
+  if(!browserModule)browserModule=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=browserScript;script.onload=()=>resolve(window.ArakiEdition);
+    script.onerror=()=>{script.remove();reject(new Error('書き出し機能を読み込めません'))};
+    document.head.append(script);
+  }).catch(e=>{browserModule=null;throw e});
+  return browserModule;
+}
 const NEW_BOOKS=4;
 const PAGE_SIZE=24;
 const themes=[
@@ -29,7 +41,9 @@ function append(items){
   const fragment=document.createDocumentFragment();
   for(const r of items){
     const a=document.createElement('a');a.href='?book='+encodeURIComponent(r.id);
-    const img=new Image();img.loading='lazy';img.decoding='async';img.alt='';img.src=new URL(r.thumb,root);
+    const img=r.thumb?new Image():document.createElement('div');
+    if(r.thumb){img.loading='lazy';img.decoding='async';img.alt='';img.src=new URL(r.thumb,root)}
+    else {img.className='type-cover';img.textContent=r.title;img.setAttribute('aria-hidden','true')}
     const title=document.createElement('span');title.textContent=r.title;
     const detail=document.createElement('small');detail.textContent=r.subtitle||r.category||'';
     a.append(img,title,detail);
@@ -118,17 +132,43 @@ async function more(){
   append(items);
   updateShelf();
 }
+let openSequence=0;
 async function open(row,push){
+  const sequence=++openSequence;
   if(push){storedScroll=window.scrollY;history.pushState({book:row.id},'', '?book='+encodeURIComponent(row.id))}
   stopReaderAudio();
   const anchor=location.hash;$('#reading').hidden=false;$('#shelf').hidden=true;
-  const url=new URL(row.html,root);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))throw Error('不正な参照');
+  const book=$('#book');book.removeAttribute('srcdoc');book.removeAttribute('src');
   let media=$('#formats');
   if(!media){
     media=document.createElement('div');media.id='formats';
     $('#reading').prepend(media);media.append($('#back'),speechButton,speechSpeed)
   }
-  media.querySelectorAll('a').forEach(x=>x.remove());
+  media.querySelectorAll('a,[data-export]').forEach(x=>x.remove());
+  if(row.browser){
+    try{
+      const ArakiEdition=await browserExports();
+      const body=await ArakiEdition.unpack(await read(row.browser,row.browser_sha256),row);
+      const html=await ArakiEdition.reader(root,row,body);
+      if(sequence!==openSequence)return;
+      book.title=row.title;
+      // srcdoc's URL has no hash. Restore the shared chapter before the reader initializes.
+      const anchored=/^#it-[a-z0-9-]+$/.test(anchor)?html.replace("let saved=location.hash.slice(1)",()=> "let saved="+JSON.stringify(anchor.slice(1))):html;
+      book.srcdoc=anchored;
+      for(const [label,action] of [
+        ['HTML',()=>ArakiEdition.save(new Blob([html],{type:'text/html;charset=utf-8'}),row.id+'.html')],
+        ['EPUB',()=>ArakiEdition.save(ArakiEdition.epub(row,body),row.id+'.epub')],
+        ['PDF保存',()=>ArakiEdition.print(row,body)]
+      ]){
+        const button=document.createElement('button');
+        button.type='button';button.dataset.export=label;button.textContent=label;
+        button.onclick=()=>{try{action()}catch(e){alert(e.message)}};
+        media.append(button);
+      }
+    }catch(e){if(sequence===openSequence){showShelf();fail(e)}}
+    return;
+  }
+  const url=new URL(row.html,root);if(url.origin!==root.origin||!url.pathname.startsWith(root.pathname))throw Error('不正な参照');
   for(const k of ['pdf','epub']){
     if(!row[k])continue;
     const f=new URL(row[k],root);
@@ -139,7 +179,7 @@ async function open(row,push){
   }
   url.hash=anchor;$('#book').src=url;$('#book').title=row.title
 }
-function showShelf(){ stopReaderAudio();$('#reading').hidden=true;$('#shelf').hidden=false;$('#book').removeAttribute('src');requestAnimationFrame(()=>scrollTo(0,storedScroll)) }
+function showShelf(){ ++openSequence;stopReaderAudio();$('#book').removeAttribute('srcdoc');$('#reading').hidden=true;$('#shelf').hidden=false;$('#book').removeAttribute('src');requestAnimationFrame(()=>scrollTo(0,storedScroll)) }
 async function route(){const id=new URLSearchParams(location.search).get('book');if(id){try{await open(await detail(id),false)}catch(e){showShelf();fail(e)}}else showShelf()}
 // The iframe may add an entry to the joint session history. A shelf button must
 // close the reader directly, never navigate the iframe's history by accident.
