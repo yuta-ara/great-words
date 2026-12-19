@@ -110,8 +110,8 @@ async function duringLoad(action){
 function updateShelf(){
   const total=mode==='results'?matches.length:manifest.total;
   $('#more').hidden=mode==='home'||shown>=total;
-  $('#status').textContent=!manifest.total?'現在公開中の書籍はありません。':
-    mode==='home'?'':mode==='results'&&total===0?'該当する本はありません。':shown+' / '+total+'冊';
+  $('#status').textContent=mode==='results'&&total===0?'該当する本はありません。':
+    !manifest.total?'現在公開中の書籍はありません。':mode==='home'?'':shown+' / '+total+'冊';
 }
 async function showBooks(nextMode,title,filter){
   const results=filter?(await getSearchIndex()).filter(filter):[];

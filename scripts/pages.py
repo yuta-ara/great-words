@@ -68,12 +68,17 @@ def inspect(out, site, root=ROOT, expected_ids=None):
                 require(row[field] == prefix+name, 'PATH '+bid)
             checked(site, prefix+name, record['output_hashes'][name])
         records.append(record)
-    require(records and len(rows)==len(records), 'INCOMPLETE')
+    require(len(rows)==len(records), 'INCOMPLETE')
+    # An intentionally empty shelf is valid for verification only. Stale output,
+    # a requested subset or missing records for existing inputs remains invalid.
+    if not records:
+        require(expected_ids is None and not inputs and not any((out/'records').glob('*.json')), 'INCOMPLETE')
     return tag, records
 
 def install(site, tag, records, ledger=None, key=None, root=ROOT, owner=False):
     # Check all edition invariants before installing signed or owner-authorized media.
     _, old = catalogue(root)
+    require(records, 'INCOMPLETE')
     require(set(old) <= {r['id'] for r in records}, 'REMOVAL_HELD')
     for r in records:
         bid=r['id']

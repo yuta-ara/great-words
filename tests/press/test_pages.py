@@ -37,6 +37,20 @@ class Pages(unittest.TestCase):
         write_json(self.out/'records/demo.json',rec)
         write_json(self.site/'current.json',make_catalog([rec],self.site))
 
+    def test_empty_shelf_validation_does_not_authorize_removal(self):
+        (self.root/'books/demo.json').unlink()
+        (self.out/'records/demo.json').unlink()
+        empty = self.root/'empty'
+        write_json(empty/'current.json', make_catalog([], empty))
+        tag, records = inspect(self.out, empty, self.root)
+        self.assertEqual(records, [])
+        with self.assertRaisesRegex(PressError, 'INCOMPLETE'):
+            install(empty, tag, records, root=self.root, owner=True)
+        self.assertEqual(self.old, (self.root/'current.json').read_bytes())
+        write_json(self.out/'records/stale.json', {})
+        with self.assertRaisesRegex(PressError, 'INCOMPLETE'):
+            inspect(self.out, empty, self.root)
+
     def test_volume_with_integral_covers(self):
         from press.quality import volume_ok
         record=dict(body_characters=46000,checks=dict(pdf_pages=222))
