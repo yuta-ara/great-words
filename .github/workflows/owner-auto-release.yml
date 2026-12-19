@@ -41,6 +41,8 @@ jobs:
           python -m unittest discover -s tests/press -v
       - name: Prepare new and revised editions independently
         id: prepare
+        env:
+          ARAKI_BROWSER_EDITION: "1"
         run: |
           python scripts/owner_auto_release.py prepare --out "$RUNNER_TEMP/owner-out" --site "$RUNNER_TEMP/owner-site"
           python - <<'PY'
@@ -56,6 +58,7 @@ jobs:
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
           python tests/press/browser_smoke.py "$RUNNER_TEMP/owner-site"
+          python tests/press/browser_exports.py "$RUNNER_TEMP/owner-site"
       - name: Stage and validate the complete updated shelf
         if: steps.prepare.outputs.changed == 'yes'
         run: |

@@ -14,6 +14,7 @@ from press.build import FILES, build_one, key_for, verify_object, write_json
 from press.discover import ROOT, ID, PressError, blobsha, paths, read, sha, strict
 from press.document import body_characters, document
 from press.preview import preview
+import browser_editions
 from press.quality import volume_ok
 from press.validate import validate
 
@@ -78,6 +79,11 @@ def seed(row, path, out, root=ROOT):
     bid = row['id']
     book, raw, doc, key = existing_source(row, path)
     dest = out/'objects'/bid/key
+    if 'browser' in row:
+        rec = browser_editions.recover_record(row, root, dest)
+        require(rec['input_sha256'] == sha(raw), 'OLD_INPUT ' + bid)
+        write_json(out/'records'/(bid+'.json'), rec)
+        return
     dest.mkdir(parents=True, exist_ok=False)
     for name in FILES:
         relative = f'objects/{bid}/{key}/{name}'
@@ -176,7 +182,16 @@ def prepare(out, site, root=ROOT):
             seed(old[bid], dest, out, root)
     with futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(materialize, selected))
-    preview(out, site)
+    if os.environ.get('ARAKI_BROWSER_EDITION') == '1':
+        for bid in added + revised:
+            p = out/'records'/(bid+'.json')
+            rec = strict(p.read_bytes())
+            browser_editions.pack(rec, out/'objects'/bid/rec['key'])
+            write_json(p, rec)
+    if os.environ.get('ARAKI_BROWSER_EDITION') == '1' or any('browser' in row for row in old.values()):
+        browser_editions.preview(out, site)
+    else:
+        preview(out, site)
     inspect(out, site, effective, expected_ids=selected)
     return plan
 
