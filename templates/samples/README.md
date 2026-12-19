@@ -2,14 +2,14 @@
 
 各ファイルは schema_version: 2 の書籍原稿を丸ごと示す見本。2章・2項目を収録し、当該形式の必須・任意の表示キーをすべて含む。
 
-新しい本を書く場合は選んだ形式のファイルを複製し、id（ファイル名と同じ）、title、subtitle、category、章・項目の本文を変更して books/ に保存する。status は実際の編集状態に合わせる。文体と分量は EDITORIAL_GUIDE.md に従う。サンプルは書棚に登録されず、出版用の完成原稿ではない。
+旧形式の互換確認用。新刊はこのサンプルを複製せず、[共通指示](../../AGENTS.md) と [制作プロンプト](../../BOOK_PRODUCTION_PROMPT.md) から始める。通常の新刊は [v4入稿規則](../../BOOK_JSON_V4.md) を使う。
 
 - id と chapter は項目を章に結び付ける。chapter には chapters 内の id を指定する。
 - template は下表の ID をそのまま使用する。
 - 本文内の段落は JSON 文字列中の \n で表す。
 - 任意項目は必要に応じて省略できる。左右両側に表示する本文が必要。
 - 必須項目と左右の配置は [レジストリ](../web-preview.json) を参照。
-- [テンプレート仕様書](../../TEMPLATE_USAGE.md)／[執筆ガイド](../../EDITORIAL_GUIDE.md)
+- [テンプレート仕様書](../../TEMPLATE_USAGE.md)／[新刊の執筆ガイド](../../WRITING_GUIDE.md)
 
 | ID | 形式 | サンプル |
 |---|---|---|
