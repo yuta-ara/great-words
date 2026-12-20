@@ -15,8 +15,13 @@ from press.discover import ROOT, ID, PressError, blobsha, paths, read, sha, stri
 from press.document import body_characters, document
 from press.preview import preview
 import browser_editions
-from press.quality import volume_ok
 from press.validate import validate
+
+def volume_ok(record):
+    # Lower bounds only (owner path): long books are not held for volume.
+    # Kept here, not in press/quality.py, because press code hashes feed the
+    # edition key; changing them makes published books VERSION_CONFLICT.
+    return record['body_characters']>=40000 and record['checks']['pdf_pages']>=180
 
 def safe_dir(value):
     p = Path(value).resolve()

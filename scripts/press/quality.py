@@ -28,9 +28,10 @@ def score_review(review,record,authors):
         total=review_result(target)['score']
         if total!=100 or target.get('score')!=total:denied('REVIEW_SCORE')
 def volume_ok(record):
-    # Lower bounds only: long books are not held for volume.
+    # Fixed v4 verifies two integral cover pages. Older editions omit them.
     checks=record['checks']
-    return record['body_characters']>=40000 and checks['pdf_pages']>=180
+    upper=222 if checks.get('phone_pages',0)>0 else 220
+    return 40000<=record['body_characters']<=70000 and 180<=checks['pdf_pages']<=upper
 
 def approval(record,private,key):
     p=private/'approvals'/record['id']/(record['input_sha256']+'.json')
