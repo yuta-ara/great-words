@@ -51,13 +51,19 @@ class Pages(unittest.TestCase):
         with self.assertRaisesRegex(PressError, 'INCOMPLETE'):
             inspect(self.out, empty, self.root)
 
-    def test_volume_with_integral_covers(self):
+    def test_volume_lower_bounds_only(self):
         from press.quality import volume_ok
         record=dict(body_characters=46000,checks=dict(pdf_pages=222))
-        self.assertFalse(volume_ok(record))
+        self.assertTrue(volume_ok(record))
         record['checks']['phone_pages']=306
         self.assertTrue(volume_ok(record))
         record['checks']['pdf_pages']=223
+        self.assertTrue(volume_ok(record))
+        record=dict(body_characters=100000,checks=dict(pdf_pages=300))
+        self.assertTrue(volume_ok(record))
+        record=dict(body_characters=39999,checks=dict(pdf_pages=200))
+        self.assertFalse(volume_ok(record))
+        record=dict(body_characters=46000,checks=dict(pdf_pages=179))
         self.assertFalse(volume_ok(record))
 
     def test_media_missing_or_hash_changed(self):
