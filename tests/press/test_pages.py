@@ -52,7 +52,7 @@ class Pages(unittest.TestCase):
             inspect(self.out, empty, self.root)
 
     def test_volume_lower_bounds_only(self):
-        from press.quality import volume_ok
+        from owner_auto_release import volume_ok
         record=dict(body_characters=46000,checks=dict(pdf_pages=222))
         self.assertTrue(volume_ok(record))
         record['checks']['phone_pages']=306
