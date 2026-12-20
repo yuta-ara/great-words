@@ -1,7 +1,7 @@
 {
  "schema_version": 4,
  "id": "kotaenai-gijutsu",
- "version": "1.0.0",
+ "version": "1.0.1",
  "language": "ja",
  "title": "答えない技術",
  "subtitle": "政治家の逃げ道と、使われたときの聞き返し方",
@@ -73,7 +73,7 @@
      "id": "ch00-s01",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -185,7 +185,7 @@
      "id": "ch00-s05",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -280,10 +280,7 @@
       }
      ],
      "id": "ch01-s01",
-     "template": "satire",
-     "layout": {
-      "cut": 6
-     }
+     "template": "essay"
     },
     {
      "title": "「前向き」は方向であって、到着ではない",
@@ -323,7 +320,7 @@
      "id": "ch01-s03",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -371,7 +368,7 @@
      "id": "ch01-s05",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -427,7 +424,7 @@
      "id": "ch01-s07",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -571,7 +568,7 @@
      "id": "ch01-s11",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -693,7 +690,7 @@
      "id": "ch02-s02",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -719,7 +716,7 @@
      "id": "ch02-s03",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -771,7 +768,7 @@
      "id": "ch02-s05",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -831,7 +828,7 @@
      "id": "ch02-s07",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -898,7 +895,7 @@
      "id": "ch02-s10",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -920,7 +917,7 @@
      "id": "ch02-s11",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     }
    ],
@@ -956,7 +953,7 @@
      "id": "ch03-s01",
      "template": "satire",
      "layout": {
-      "cut": 4
+      "cut": 3
      }
     },
     {
@@ -986,7 +983,7 @@
      "id": "ch03-s02",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1068,10 +1065,7 @@
       }
      ],
      "id": "ch03-s04",
-     "template": "satire",
-     "layout": {
-      "cut": 7
-     }
+     "template": "essay"
     },
     {
      "title": "市場は大臣の「もし」に反応する",
@@ -1092,7 +1086,7 @@
      "id": "ch03-s05",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -1118,7 +1112,7 @@
      "id": "ch03-s06",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1204,10 +1198,7 @@
       }
      ],
      "id": "ch03-s08",
-     "template": "qa",
-     "layout": {
-      "cut": 8
-     }
+     "template": "essay"
     },
     {
      "title": "会議室の「もし失敗したら」",
@@ -1232,7 +1223,7 @@
      "id": "ch03-s09",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1305,7 +1296,7 @@
      "id": "ch04-s01",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1331,7 +1322,7 @@
      "id": "ch04-s02",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1361,7 +1352,7 @@
      "id": "ch04-s03",
      "template": "satire",
      "layout": {
-      "cut": 4
+      "cut": 3
      }
     },
     {
@@ -1446,7 +1437,7 @@
      "id": "ch04-s05",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1472,7 +1463,7 @@
      "id": "ch04-s06",
      "template": "satire",
      "layout": {
-      "cut": 3
+      "cut": 2
      }
     },
     {
@@ -1510,7 +1501,7 @@
      "id": "ch04-s07",
      "template": "satire",
      "layout": {
-      "cut": 5
+      "cut": 4
      }
     },
     {
@@ -1584,7 +1575,7 @@
       }
      ],
      "id": "ch04-s08",
-     "template": "visual"
+     "template": "essay"
     },
     {
      "title": "会社の「不快にさせたなら」",
@@ -1621,7 +1612,7 @@
      "id": "ch04-s09",
      "template": "story",
      "layout": {
-      "cut": 5
+      "cut": 4
      }
     },
     {
@@ -1670,7 +1661,7 @@
      "id": "ch04-s11",
      "template": "satire",
      "layout": {
-      "cut": 5
+      "cut": 4
      }
     }
    ],
@@ -1712,10 +1703,7 @@
       }
      ],
      "id": "ch05-s01",
-     "template": "satire",
-     "layout": {
-      "cut": 5
-     }
+     "template": "essay"
     },
     {
      "title": "遺憾、という距離",
@@ -1773,7 +1761,7 @@
      "id": "ch05-s04",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -1817,10 +1805,7 @@
       }
      ],
      "id": "ch05-s05",
-     "template": "satire",
-     "layout": {
-      "cut": 6
-     }
+     "template": "essay"
     },
     {
      "title": "窓口で待たされる理由",
@@ -2021,7 +2006,7 @@
      "id": "ch06-s03",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2072,10 +2057,7 @@
       }
      ],
      "id": "ch06-s05",
-     "template": "satire",
-     "layout": {
-      "cut": 5
-     }
+     "template": "essay"
     },
     {
      "title": "補助金の採択と不採択",
@@ -2111,7 +2093,7 @@
      "id": "ch06-s07",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2156,7 +2138,7 @@
      "id": "ch06-s09",
      "template": "satire",
      "layout": {
-      "cut": 4
+      "cut": 3
      }
     },
     {
@@ -2288,7 +2270,7 @@
      "id": "ch07-s03",
      "template": "qa",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2310,7 +2292,7 @@
      "id": "ch07-s04",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2390,7 +2372,7 @@
      "id": "ch07-s07",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2412,7 +2394,7 @@
      "id": "ch07-s08",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     },
     {
@@ -2517,10 +2499,7 @@
       }
      ],
      "id": "ch08-s01",
-     "template": "satire",
-     "layout": {
-      "cut": 4
-     }
+     "template": "essay"
     },
     {
      "title": "会議室で「やります」と言った課長",
@@ -2661,7 +2640,7 @@
      "id": "ch08-s08",
      "template": "satire",
      "layout": {
-      "cut": 2
+      "cut": 1
      }
     }
    ],
@@ -2706,7 +2685,7 @@
    },
    {
     "label": "版",
-    "text": "1.0.0"
+    "text": "1.0.1"
    }
   ]
  }
