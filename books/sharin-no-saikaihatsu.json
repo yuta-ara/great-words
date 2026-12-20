@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "id": "sharin-no-saikaihatsu",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "language": "ja",
   "title": "車輪の再開発",
   "subtitle": "努力した者が偉い会社で、結果を出すということ",
@@ -47,7 +47,7 @@
             }
           ],
           "id": "ch01-s1",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "頑張りの向き",
@@ -62,7 +62,7 @@
             }
           ],
           "id": "ch01-s1-b",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "保守は誰がやるのか",
@@ -77,7 +77,7 @@
             }
           ],
           "id": "ch01-s1-c",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "私も車輪を作っていた",
@@ -88,7 +88,7 @@
             }
           ],
           "id": "ch01-s2",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "ラインを止める権限",
@@ -103,7 +103,7 @@
             }
           ],
           "id": "ch01-s2-b",
-          "template": "story"
+          "template": "essay"
         }
       ],
       "id": "ch01"
@@ -1304,7 +1304,7 @@
             }
           ],
           "id": "ch11-s1",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "彼にしか直せない",
@@ -1323,7 +1323,7 @@
             }
           ],
           "id": "ch11-s1-b",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "「けどね」の先",
@@ -1342,7 +1342,7 @@
             }
           ],
           "id": "ch11-s1-c",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "進捗報告という名の舞台",
@@ -1361,7 +1361,7 @@
             }
           ],
           "id": "ch11-s2",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "数字は多いが結論は少ない",
@@ -1376,7 +1376,7 @@
             }
           ],
           "id": "ch11-s2-b",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "止める理由はいつも正しい",
@@ -1395,7 +1395,7 @@
             }
           ],
           "id": "ch11-s3",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "前例の番人",
@@ -1414,7 +1414,7 @@
             }
           ],
           "id": "ch11-s3-b",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "正しさのまま止まる",
@@ -1441,7 +1441,7 @@
             }
           ],
           "id": "ch11-s3-c",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "善意で重くなる仕事",
@@ -1460,7 +1460,7 @@
             }
           ],
           "id": "ch11-s4",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "提案を潰してから自分でやる人",
@@ -1479,7 +1479,7 @@
             }
           ],
           "id": "ch11-s4-b",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "title": "廊下では普通の人",
@@ -1502,12 +1502,12 @@
             }
           ],
           "id": "ch11-s4-c",
-          "template": "satire"
+          "template": "essay"
         },
         {
           "id": "ch11-s5",
           "title": "標本は今日も出勤する",
-          "template": "satire",
+          "template": "essay",
           "blocks": [
             {
               "type": "p",
@@ -1787,7 +1787,7 @@
             }
           ],
           "id": "ch13-s1",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "作りたい衝動は消えない",
@@ -1806,7 +1806,7 @@
             }
           ],
           "id": "ch13-s1-b",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "失敗したときの態度",
@@ -1825,7 +1825,7 @@
             }
           ],
           "id": "ch13-s1-c",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "捨てることができるか",
@@ -1840,7 +1840,7 @@
             }
           ],
           "id": "ch13-s2",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "先延ばしにした捨てる決断",
@@ -1855,7 +1855,7 @@
             }
           ],
           "id": "ch13-s2-b",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "回っているものを、まず見る",
@@ -1874,7 +1874,7 @@
             }
           ],
           "id": "ch13-s3",
-          "template": "story"
+          "template": "essay"
         },
         {
           "title": "ホワイトボードの丸",
@@ -1889,7 +1889,7 @@
             }
           ],
           "id": "ch13-s3-b",
-          "template": "story"
+          "template": "essay"
         }
       ],
       "id": "ch13"
@@ -1921,7 +1921,7 @@
       },
       {
         "label": "版",
-        "text": "1.0.3"
+        "text": "1.0.4"
       }
     ]
   }
