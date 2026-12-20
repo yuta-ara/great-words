@@ -1,7 +1,7 @@
 {
  "schema_version": 4,
  "id": "iq70-100-130-no-sekai",
- "version": "1.0.1",
+ "version": "1.0.2",
  "language": "ja",
  "title": "IQ70の世界、100の世界、130の世界",
  "subtitle": "同じ職場で起きていること",
@@ -60,10 +60,7 @@
       }
      ],
      "id": "ch00-s01",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "三人の輪郭",
@@ -149,10 +146,7 @@
       }
      ],
      "id": "ch00-s05",
-     "template": "qa",
-     "layout": {
-      "cut": 3
-     }
+     "template": "essay"
     },
     {
      "title": "三十点差で会話が壊れる、という話",
@@ -213,10 +207,7 @@
       }
      ],
      "id": "ch01-s01",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "森の側の朝",
@@ -275,10 +266,7 @@
       }
      ],
      "id": "ch01-s04",
-     "template": "story",
-     "layout": {
-      "cut": 3
-     }
+     "template": "essay"
     },
     {
      "title": "「分かりました」の三種類",
@@ -433,10 +421,7 @@
       }
      ],
      "id": "ch02-s01",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "高嶺の会議",
@@ -653,10 +638,7 @@
       }
      ],
      "id": "ch03-s01",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "一度覚えた順番は、体が忘れない",
@@ -694,10 +676,7 @@
       }
      ],
      "id": "ch03-s03",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "マニュアルが想定していない箱",
@@ -1118,10 +1097,7 @@
       }
      ],
      "id": "ch05-s01",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "指示を三つ重ねたとき",
@@ -1136,10 +1112,7 @@
       }
      ],
      "id": "ch05-s02",
-     "template": "satire",
-     "layout": {
-      "cut": 1
-     }
+     "template": "essay"
     },
     {
      "title": "分かりました、の三つの意味",
@@ -1176,10 +1149,7 @@
       }
      ],
      "id": "ch05-s04",
-     "template": "story",
-     "layout": {
-      "cut": 1
-     }
+     "template": "essay"
     },
     {
      "title": "評価面談、森",
@@ -1223,10 +1193,7 @@
       }
      ],
      "id": "ch05-s07",
-     "template": "qa",
-     "layout": {
-      "cut": 1
-     }
+     "template": "essay"
     },
     {
      "title": "上司が森の物差しで測る",
@@ -1319,10 +1286,7 @@
       }
      ],
      "id": "ch06-s01",
-     "template": "story",
-     "layout": {
-      "cut": 1
-     }
+     "template": "essay"
     },
     {
      "title": "適性検査が拾うもの",
@@ -1337,10 +1301,7 @@
       }
      ],
      "id": "ch06-s02",
-     "template": "story",
-     "layout": {
-      "cut": 1
-     }
+     "template": "essay"
     },
     {
      "title": "IQ130は上位二パーセント",
@@ -1531,10 +1492,7 @@
       }
      ],
      "id": "ch07-s01",
-     "template": "satire",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "佐伯の画面に長文が返ってくる",
@@ -1557,10 +1515,7 @@
       }
      ],
      "id": "ch07-s02",
-     "template": "story",
-     "layout": {
-      "cut": 3
-     }
+     "template": "essay"
     },
     {
      "title": "森の週報が三十分早くなる",
@@ -1615,10 +1570,7 @@
       }
      ],
      "id": "ch07-s05",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "間違いは誰のものか",
@@ -1773,10 +1725,7 @@
       }
      ],
      "id": "ch08-s02",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "ニュースの速さと、三人の夕食",
@@ -1849,10 +1798,7 @@
       }
      ],
      "id": "ch08-s06",
-     "template": "story",
-     "layout": {
-      "cut": 2
-     }
+     "template": "essay"
     },
     {
      "title": "普通という言葉の置き場所",
@@ -2114,7 +2060,7 @@
    },
    {
     "label": "版",
-    "text": "1.0.1"
+    "text": "1.0.2"
    }
   ]
  }
